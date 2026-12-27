@@ -1,0 +1,15 @@
+# Godot
+.godot/
+*.translation
+export.cfg
+export_presets.cfg
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+*.swp
+
+# Trail working state (learnings/ and hook.cjs are committed; cache and statusline are not)

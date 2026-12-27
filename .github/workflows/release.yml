@@ -1,0 +1,82 @@
+name: Release
+
+# Runs on semver version tags and manual dispatch (guide §4, §6.1). At
+# bootstrap there is no buildable game, so this workflow validates the tag
+# and publishes a source-only release with checksums and notes from the
+# CHANGELOG. Game artefact packaging is added with the greybox export
+# presets (guide App A step 1).
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@8f4b7f84864484a7bf31766abe9204da3cbe65b3 # v4.2.2
+
+      - name: Validate tag is exact semver (guide §6.1)
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          echo "tag: ${TAG}"
+          if ! echo "${TAG}" | grep -Eq '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$'; then
+            echo "::error::Tag '${TAG}' is not exact semver (vX.Y.Z with optional -prerelease). Refusing to release."
+            exit 1
+          fi
+
+      - name: Terminology, secret and personal-data gates must pass first
+        run: |
+          set -euo pipefail
+          bash scripts/scan-terminology.sh
+          bash scripts/scan-secrets.sh
+          bash scripts/scan-personal-data.sh
+
+      - name: Build source archive
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          git archive --format=tar.gz --prefix="undercity-ledger-${GITHUB_REF_NAME}/" -o "dist/undercity-ledger-${GITHUB_REF_NAME}-source.tar.gz" HEAD
+
+      - name: Scan release assets for personal data / home paths
+        run: bash scripts/scan-release-assets.sh dist
+
+      - name: Checksums
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum ./* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Release notes body
+        run: |
+          set -euo pipefail
+          {
+            echo "## Summary"
+            echo
+            echo "Tag ${GITHUB_REF_NAME}. See CHANGELOG.md for changes in this release."
+            echo
+            echo "## Artefacts"
+            echo
+            echo "- undercity-ledger-${GITHUB_REF_NAME}-source.tar.gz (+ SHA256SUMS.txt)"
+            echo
+            echo "## Known limitations"
+            echo
+            echo "- Pre-greybox tag (no game build attached yet)."
+          } > dist/RELEASE_NOTES.md
+          cat dist/RELEASE_NOTES.md
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME}" \
+            --notes-file dist/RELEASE_NOTES.md \
+            dist/*

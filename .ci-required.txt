@@ -1,0 +1,10 @@
+# Authoritative status checks for The Undercity Ledger (guide §4).
+# One exact check name per line; blank lines and `#` comments are ignored.
+# Skipped/cancelled/ignored jobs are reported not run, never pass.
+#
+# Godot import/scene-load/domain-test jobs are scaffolded in ci.yml and are
+# added here the day they first run for real (DECISIONS.md 2026-12-27).
+Forbidden terminology scan
+Secret scan
+Personal data scan
+Repo markers (docs and templates present)
