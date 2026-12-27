@@ -25,7 +25,7 @@ recorded run (guide §8.2).
 
 | ID | Requirement | Source | Implementation | Verification | Status |
 |----|-------------|--------|----------------|--------------|--------|
-| GB-1 | Pin exact Godot version before greybox | guide §3, owner Q4 | project.godot `config/features` "4.8"; CI container godotengine/godot:4.8-stable; export_presets.cfg | CI godot-import job runs under the pinned image | DONE |
+| GB-1 | Pin exact Godot version before greybox | guide §3, owner Q4 | project.godot `config/features` "4.8"; CI container barichello/godot-ci:4.8; export_presets.cfg | CI godot-import job runs headless import under the pinned image (first run 52069503790 showed godotengine/godot is not a published Docker image; switched to barichello/godot-ci:4.8) | DONE |
 | GB-2 | Project scaffold: main scene, Compatibility renderer, 720p base | guide App A step 1 | project.godot (gl_compatibility, 1280x720 canvas_items/expand, main scene debug overlay), icon.svg | CI godot-import job passes on the scaffold | DONE |
 | GB-3 | Debug overlay | guide App A step 1 | scenes/ui/debug_overlay.tscn + scripts/presentation/debug_overlay.gd (version/renderer/FPS, F3 toggle, dev builds only) | script loads during headless import; visible check on owner machine | DONE |
 | GB-4 | Export preset for export smoke test | guide App A step 1 | export_presets.cfg (Windows Desktop x86_64 preset, build/ gitignored) | preset parses in CI import job; real export smoke at its App A step | DONE (preset) |
