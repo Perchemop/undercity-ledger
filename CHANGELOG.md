@@ -13,6 +13,20 @@ is 0, minor bumps may break save format and balance.
   canvas_items stretch, debug overlay scene/script (F3 toggle),
   placeholder icon, Windows Desktop export preset, CI godot-import job
   running the pinned 4.8-stable container.
+- Greybox App A step 2: third-person and first-person camera with F1
+  toggle (camera pyramid: CameraPivot, SpringArm3D boom at 4.5 m,
+  first-person camera at a 0.25 m offset).
+- WASD/arrow-key movement with acceleration, a 6 m/s speed clamp, and
+  idle deceleration; pure domain math in scripts/domain/movement.gd,
+  tested headless.
+- Runtime input remap layer (scripts/presentation/input_remapper.gd)
+  with default bindings in project.godot and ConfigFile persistence.
+- Greybox test room (scenes/greybox/test_room.tscn): 24x24 floor, four
+  walls, three obstacles, directional light, player spawn.
+- Headless scene-load test (tests/scene_load_test.gd) wired as the
+  required CI check "Headless scene load test".
+- F2 scene switch between the debug overlay and the test room; overlay
+  info label widened; gamepad left-stick stub with a 0.2 deadzone.
 
 ### Changed
 

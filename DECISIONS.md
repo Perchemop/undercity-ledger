@@ -5,6 +5,70 @@ project-owner approval; agents propose via `docs/process-feedback.md` or a
 PR discussion. Labels `[Decision]` / `[Open]` / `[Assumption]` per the
 guide.
 
+## 2026-12-27: Debug overlay visible in greybox builds
+
+- **Decision**: `scripts/presentation/debug_overlay.gd` sets
+  `visible = true` unconditionally for the greybox phase, replacing the
+  step-1 dev-builds-only gate (GB-3). Re-gate to debug-builds-only
+  before v0.1.0.
+- **Rationale**: CI release exports are not debug builds, so an
+  `OS.is_debug_build()` gate would hide telemetry from anyone
+  installing the export artefact; greybox builds are internal test
+  artefacts, so visibility wins over fidelity. The overlay is also the
+  greybox verification instrument (guide §17), and the owner's
+  playtest pass on the Windows desktop target installs export
+  artefacts.
+- **Scope**: `scripts/presentation/debug_overlay.gd`; ticket GB-5. The
+  pre-v0.1.0 re-gate is a recorded follow-up, not done here.
+
+## 2026-12-27: Step-2 test strategy: dynamic load, no class_name in tests
+
+- **Decision**: `tests/scene_load_test.gd` reaches `Movement` and
+  `InputRemapper` via `load(path).new()` and dynamic calls, never by
+  class name, so the test script compiles and runs while the
+  implementation files are absent — that is what makes a true TDD red
+  run possible. The implementation scripts do use `class_name`
+  (`Movement`, `InputRemapper`); the global class cache they rely on is
+  built by `godot --headless --import` in the CI scene-load job before
+  the test runs.
+- **Rationale**: repo adaptation of guide §5.6.4 — CI is the referee;
+  no local Godot runs (hard build rule). A test that referenced the
+  classes by name could not even compile before the implementation
+  existed, so the red run could not be recorded; dynamic loading keeps
+  red and green in one headless test file.
+- **Scope**: `tests/scene_load_test.gd`, `scripts/domain/movement.gd`,
+  `scripts/presentation/input_remapper.gd`,
+  `.github/workflows/ci.yml` (scene-load job); ticket GB-5.
+
+## 2026-12-27: Hand-written scenes reference resources by path, not uid
+
+- **Decision**: `scenes/greybox/player.tscn` and
+  `scenes/greybox/test_room.tscn` omit `uid=` headers and reference
+  `ext_resource`s by path only. The pre-existing
+  `scenes/ui/debug_overlay.tscn` keeps its uid.
+- **Rationale**: Godot assigns uids on first editor open; path-only
+  references are stable for CI import and headless tests, and avoid uid
+  collisions between hand-written files. No agent runs the Godot editor
+  locally (hard build rule), so uids cannot be generated or reconciled
+  deterministically on this machine.
+- **Scope**: `scenes/greybox/player.tscn`,
+  `scenes/greybox/test_room.tscn`; ticket GB-5.
+
+## 2026-12-27: F2 test-room switch satisfies the spec's launch requirement
+
+- **Decision**: the step-2 spec lists launching the test room "via
+  scene argument or run target"; the debug overlay's F2 switch (overlay
+  main scene <-> test room, which carries its own overlay instance) is
+  the greybox equivalent, so no separate run target or launch argument
+  machinery is needed.
+- **Rationale**: keeps the slice bounded — the overlay is already the
+  main scene (project.godot unchanged), and F2 gives a keyboard path
+  into the test room for the owner's readability check (guide §6.2)
+  without new launch plumbing; the test room carries its own overlay
+  instance so telemetry survives the switch.
+- **Scope**: `scripts/presentation/debug_overlay.gd`,
+  `scenes/greybox/test_room.tscn`; ticket GB-5.
+
 ## 2026-12-27: Owner decisions Q1-Q9 and greybox start approval
 
 - **Decision**: The project owner answered all nine open questions on
