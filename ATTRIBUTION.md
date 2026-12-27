@@ -8,7 +8,8 @@ external code addition must appear here and in
 
 | Item | Licence | Notes |
 |------|---------|-------|
-| (none yet) | | All current code and text is original project work |
+| (project code) | MIT | All current game code and text is original project work |
+| CI container image `barichello/godot-ci:4.8` | MIT (abarichello/godot-ci) | Runtime-only: Docker image used by the godot-import CI job; contains Godot 4.8 (MIT) and export templates. Not distributed in game builds. Pinned tag, third-party community image (guide §5.6 runtime dependency) |
 
 ## Assets
 

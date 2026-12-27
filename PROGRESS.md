@@ -3,6 +3,33 @@
 Work log. Each entry records what ran (CI run ID or verification note),
 per guide §6.3. Newest first.
 
+## 2026-12-27 — Greybox App A step 1: scaffold (greybox/scaffold PR)
+
+- **Change:** Owner decisions Q1-Q9 recorded (DECISIONS.md,
+  assumptions log). Godot pinned to 4.8-stable (owner Q4). project.godot
+  scaffold: Compatibility renderer, 1280x720 canvas_items/expand,
+  main scene = debug overlay. Debug overlay scene + script (engine
+  version/renderer/FPS, F3 toggle, dev builds only). icon.svg placeholder.
+  export_presets.cfg with a Windows Desktop x86_64 preset for the export
+  smoke (build/ gitignored). CI godot-import job activated on container
+  godotengine/godot:4.8-stable; scene-load/domain-tests/export-smoke stay
+  scaffolded with their App A step labels. .gitignore tracks
+  export_presets.cfg, ignores build/.
+- **Requirement IDs:** GB-1 (pinned Godot version), GB-2 (project
+  scaffold + main scene), GB-3 (debug overlay), GB-4 (export preset for
+  smoke test).
+- **Tests run:** godot-import job in CI on the PR (headless
+  `godot --headless --import` under 4.8-stable, .godot cache existence
+  assert); the four bootstrap scan jobs rerun on the same push. Local
+  scans: terminology, secret, personal-data, markers all clean; no engine
+  binary on this machine (hard build rule), so import ran only in CI.
+- **Rendered evidence:** n/a (overlay text visible only when the owner
+  runs the editor/export on their Windows desktop).
+- **Performance evidence:** n/a (no scene complexity yet).
+- **Clean-room/licence check:** all new files original; scans green.
+- **Result:** pass once PR CI is green (IDs recorded here at merge).
+- **Next:** App A step 2 (movement, camera, input remapping stub).
+
 ## 2026-12-27 — Repository bootstrap (phase 1)
 
 - **Change:** Created repository skeleton and all phase-1 records:
