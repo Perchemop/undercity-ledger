@@ -27,7 +27,12 @@ per guide §6.3. Newest first.
   runs the editor/export on their Windows desktop).
 - **Performance evidence:** n/a (no scene complexity yet).
 - **Clean-room/licence check:** all new files original; scans green.
-- **Result:** pass once PR CI is green (IDs recorded here at merge).
+- **Result:** pass. First PR CI run 52069503790: godot-import FAILED at
+  container init (godotengine/godot is not a published Docker image);
+  all four scan jobs passed. Fix commit switched the job to the pinned
+  community image barichello/godot-ci:4.8 (recorded in ATTRIBUTION.md);
+  rerun 52069847051 on head 8333239: all five checks pass including a
+  real headless Godot 4.8 import smoke. PR #3 squash-merged as 8c1c736.
 - **Next:** App A step 2 (movement, camera, input remapping stub).
 
 ## 2026-12-27 — Repository bootstrap (phase 1)
