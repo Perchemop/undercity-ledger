@@ -31,6 +31,23 @@ jobs:
           grep -qF "name=\"${{ inputs.preset }}\"" export_presets.cfg \
             || { echo "ERROR: preset '${{ inputs.preset }}' not in export_presets.cfg"; exit 1; }
 
+      # barichello/godot-ci:4.8 ships only x86_64 export templates (run
+      # 52076230797 failed with "No export template found" for
+      # linux_{debug,release}.arm64). Overlay the official 4.8-stable
+      # template pack, which contains every platform including ARM64,
+      # into the Godot user data dir before exporting.
+      - name: Install official 4.8-stable export templates
+        run: |
+          TEMPLATES_DIR="$HOME/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "$TEMPLATES_DIR"
+          wget -q -O /tmp/templates.tpz \
+            https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/templates
+          mv /tmp/templates/templates/* "$TEMPLATES_DIR"/
+          test -f "$TEMPLATES_DIR/linux_release.arm64" \
+            || { echo "ERROR: linux_release.arm64 template missing after install"; exit 1; }
+          ls "$TEMPLATES_DIR" | head -5
+
       - name: Headless import
         run: godot --headless --import
 
