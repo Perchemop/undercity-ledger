@@ -53,6 +53,10 @@ jobs:
 
       - name: Export release build
         run: |
+          # Godot's exporter requires the output directory to already exist
+          # ("Prepare Template: The given export path doesn't exist",
+          # run 52082595486).
+          mkdir -p build/release
           godot --headless --export-release "${{ inputs.preset }}" build/release/UndercityLedger
           ls -la build/release/
 
