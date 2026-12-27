@@ -17,5 +17,11 @@ per guide §6.3. Newest first.
 - **Performance evidence:** n/a.
 - **Clean-room/licence check:** only original docs and standard licence
   texts; scans green.
-- **Result:** pass / blocked (fill after first CI run completes)
+- **Result:** pass. First push CI run 52066337331: terminology scan FAILED
+  (the trail learning file named the banned product strings); markers,
+  secrets and personal-data scans passed. Fix PR #1 (reworded learning)
+  merged as 9bc9621; PR run 52066564071 and main run 52066697828 both
+  SUCCESS (all four required checks passed). Branch protection on `main`
+  enabled with the four required checks, linear history, no force pushes,
+  conversation resolution.
 - **Next decision needed:** owner answers Q1-Q9; greybox approval (Q7).
