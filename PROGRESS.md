@@ -23,12 +23,14 @@ per guide §6.3. Newest first.
   overlay<->room switch in the debug overlay; overlay bindings readout
   and greybox-phase visibility (DECISIONS.md).
 - **Requirement IDs:** GB-5..GB-9 (REQUIREMENTS_TRACEABILITY.md, all
-  REVIEW until the green run lands).
+  DONE with the green run; flipped in this ledger update).
 - **Tests run:** TDD red run 52102032060 (commit 13651c9): "Headless
   scene load test" failed exactly as expected (implementation files
   absent, dynamic-load test compiles); the other five checks passed on
-  the same run. Green run for the implementation commit: pending —
-  recorded in the post-merge ledger update. Local scans before push:
+  the same run. Green run 52104947897 (implementation commit
+  45d476d): success — every required check passed, "Headless scene
+  load test" included; merged to main as squash c9a020c (PR #10).
+  Local scans before push:
   terminology, secret, personal-data all clean (no Godot binary on
   this machine, hard build rule — import and tests run only in CI).
 - **Rendered evidence:** n/a (owner exercises F1/F2/F3 and the
@@ -40,8 +42,10 @@ per guide §6.3. Newest first.
   toggles the view on the raw F1 key — rebinding the action does not
   yet affect the toggle; wiring the toggle through the action is a
   later slice.
-- **Next:** flip GB-5..GB-9 REVIEW->DONE with the green run ID after
-  the merge; owner playtest pass on the export artefact.
+- **Next:** owner playtest pass on the Windows desktop export
+  artefact (F1/F2/F3, movement feel). No release tag exists yet
+  (pre-v0.1.0 greybox), so the v0.1.0 gate (guide §6.2) remains the
+  release step; main carries unreleased greybox commits until then.
 
 ## 2026-12-27 — Greybox App A step 1: scaffold (greybox/scaffold PR)
 
