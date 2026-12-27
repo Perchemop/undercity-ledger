@@ -10,13 +10,13 @@ Stub until after v0.1.0 (guide §0).
 
 | Metric | Value | Evidence |
 |--------|-------|----------|
-| Phase | 1: Discovery records + repo bootstrap | this commit |
+| Phase | 2: Greybox, App A step 1 (scaffold) | this commit |
 | Feature breadth | 0% | no game capabilities implemented |
-| Ready-for-work | 0% | no greybox approval yet (Q7 open) |
+| Ready-for-work | 0% | step 2 tasks not yet speced |
 
 ## Milestones (staged)
 
-### Phase 1 — Discovery records and repo bootstrap (current)
+### Phase 1 — Discovery records and repo bootstrap
 
 - [x] Directory skeleton (guide §12)
 - [x] Discovery docs: project-brief, scope, inspiration, product-name,
@@ -27,27 +27,21 @@ Stub until after v0.1.0 (guide §0).
 - [x] PR template, CI workflow, release workflow, `.ci-required.txt`
 - [x] Scanner scripts: secrets, personal data, terminology
 - [x] Public GitHub repository created and CI green
-- [ ] Owner answers Q1-Q9 in docs/assumptions-and-questions.md
-- [ ] **Human gate: owner approves greybox build start (Q7)**
+- [x] Owner answers Q1-Q9 in docs/assumptions-and-questions.md
+      (all resolved 27/12/2026, DECISIONS.md; Q7 greybox approved)
 
-### Phase 2 — Greybox v0.1.0 (blocked on Q7; App A order)
+### Phase 2 — Greybox (current, owner-approved Q7; App A order)
 
-1. Project scaffold: pinned Godot version, project.godot, export smoke
-   test, debug overlay
-2. Movement, third-person camera, first-person offset test, input remapping
-   stub
-3. Pure domain dice/tag/damage module with unit tests
-4. Doorward, Lanternwright, Vaultshot ability kits (levels 1-6)
-5. Enemy dummy, armour rating, graze/blocked/critical feedback, combat log
-6. Parry/dodge hybrid checks, boss telegraph, Break meter
-7. Tomb of First Charter greybox rooms: trap, lock, secret door, rest/revive
-8. Companion follow/attack/revive
-9. Hub corner: contract board, vendor, respec, save/load
-10. Ledger Keeper auditor boss
-11. Performance scene, accessibility pass, playtest script, pass/fail report
-
-Greybox pass/fail gates and v0.1.0 release: guide §6.2. Failing any two
-gates requires combat redesign before content expansion.
+- [x] App A step 1: Godot 4.8-stable pin, project.godot scaffold,
+      debug overlay, Windows export preset, CI godot-import job
+- [ ] App A step 2: movement, third-person camera, first-person offset
+      test, input remapping stub
+- [ ] App A step 3: pure domain dice/tag/damage module with unit tests
+- [ ] App A step 4: Doorward, Lanternwright, Vaultshot kits level 1-6
+      (owner Q9: these three first)
+- [ ] App A steps 5-11: combat checks, Tomb of First Charter rooms,
+      companion, hub corner, Ledger Keeper boss, performance/accessibility
+      pass and greybox pass/fail report
 
 ### Phase 3+ — Vertical slice, content, polish, release (expanded after v0.1.0)
 

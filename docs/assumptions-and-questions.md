@@ -17,20 +17,27 @@ history. Resolved items move to `DECISIONS.md` with the owner decision.
 
 ## Open questions for the project owner
 
-| # | Question | Blocks | Needed by |
-|---|----------|--------|-----------|
-| Q1 | Approve working title *The Undercity Ledger*, or rename? | Public launch, marketing | Before first public release |
-| Q2 | Approve Way names (Doorward, Trapwise, Lanternwright, Floodcaller, Bellringer, Vaultshot), or rename? | Ability kits, docs | Before greybox Way kits (guide App A step 4) |
-| Q3 | Choose licence: recommendation is MIT (code) + CC BY 4.0 (original assets/design docs), name/trademark reserved; alternative GPL-3.0 | Repo licence files | Before first public release |
-| Q4 | Confirm exact Godot 4.x version to pin | project.godot, CI image, export presets | Before greybox scaffold (App A step 1) |
-| Q5 | Confirm jcode version and skill format in use | docs/current-model-map.md | Before first Task cycle |
-| Q6 | Record exact test PC CPU/RAM/GPU | Performance budgets, greybox gate 7 | Before greybox performance scene |
-| Q7 | Approve greybox build start (no code before this gate) | Everything in greybox phase | Now |
-| Q8 | Confirm primary local platform (this Linux machine?) and Dev git identity (Perchemop account, "Ledger Dev" commit identity?) | Commits, CI authorship gate | Before first push |
-| Q9 | Approve the six-Way table as the canon kit list (guide III.33) | Character system | Before greybox Way kits |
+All questions resolved 2026-12-27, see `DECISIONS.md`. Table kept until
+the next review for the audit trail.
+
+| # | Question | Resolution |
+|---|----------|------------|
+| Q1 | Approve working title *The Undercity Ledger*, or rename? | Approved unchanged |
+| Q2 | Approve Way names (Doorward, Trapwise, Lanternwright, Floodcaller, Bellringer, Vaultshot), or rename? | Approved unchanged |
+| Q3 | Choose licence | MIT (code) + CC BY 4.0 (original assets/design docs) |
+| Q4 | Confirm exact Godot 4.x version to pin | Godot 4.8 stable |
+| Q5 | Confirm jcode version and skill format in use | jcode v1.12.0 (770a7a7be), 91 skills installed |
+| Q6 | Record exact test PC CPU/RAM/GPU | Dev machine: aarch64 container, Kryo-4XX-Gold/Silver 8-core, 2.7 GiB RAM, virtual display GPU; owner play target: Windows desktop |
+| Q7 | Approve greybox build start | Approved, conditional on greybox gates passing |
+| Q8 | Confirm primary local platform and Dev git identity | This Linux machine primary; Windows desktop play target; Dev identity Perchemop unchanged |
+| Q9 | Approve the six-Way table as the canon kit list | Approved as canon; greybox kit order Doorward, Lanternwright, Vaultshot first |
 
 ## Resolved (log)
 
+- 2026-12-27: Q1-Q9 answered by the project owner (title, Way names,
+  MIT + CC BY 4.0, Godot 4.8 stable, jcode v1.12.0/91 skills, machine
+  records, greybox approved, platforms/identity, six-Way canon with
+  Doorward/Lanternwright/Vaultshot first). See DECISIONS.md.
 - 2026-12-27: Repo bootstrap executed from design v6 (approved 26/12/2026)
   per guide §0 after-discovery list. Discovery answers were already
   recorded in the guide; no new questions were raised during bootstrap.

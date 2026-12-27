@@ -5,6 +5,28 @@ project-owner approval; agents propose via `docs/process-feedback.md` or a
 PR discussion. Labels `[Decision]` / `[Open]` / `[Assumption]` per the
 guide.
 
+## 2026-12-27: Owner decisions Q1-Q9 and greybox start approval
+
+- **Decision**: The project owner answered all nine open questions on
+  27/12/2026 and approved the greybox build start. Recorded verbatim:
+  Q1 working title *The Undercity Ledger* approved; Q2 Way names approved
+  (Doorward, Trapwise, Lanternwright, Floodcaller, Bellringer, Vaultshot);
+  Q3 licence MIT (code) + CC BY 4.0 (original assets/design docs); Q4 pin
+  Godot 4.8 stable; Q5 jcode v1.12.0 (770a7a7be), 91 skills, recorded in
+  docs/current-model-map.md; Q6 test/authoring PC recorded (this aarch64
+  container: Kryo-4XX-Gold/Silver 8-core, 2.7 GiB RAM, virtual display
+  GPU) plus owner-stated Windows desktop for play; Q7 greybox build start
+  approved conditional on gates passing; Q8 primary platform this Linux
+  machine, Windows desktop as play target, Dev identity unchanged
+  (Perchemop); Q9 six-Way table approved as canon, greybox order
+  Doorward, Lanternwright, Vaultshot first.
+- **Rationale**: closes every blocker in docs/assumptions-and-questions.md
+  Q1-Q9; Q7 approval lifts the guide §0 no-code gate for the greybox
+  phase. Godot 4.8-stable exists on the official archive, so Q4 is
+  directly actionable.
+- **Scope**: title, Way names, licence choice, engine pin, environment
+  records, greybox authorisation, canon kit order.
+
 ## 2026-12-27: Repository bootstrap content and structure
 
 - **Decision**: Bootstrap the public repository from design v6 (approved

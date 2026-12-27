@@ -1,8 +1,10 @@
-# CI for The Undercity Ledger (guide §4). At bootstrap (no game code yet)
-# the required gates are the legal/terminology scans and marker checks.
-# Godot import/scene/domain-test jobs are scaffolded in comments and become
-# real jobs at greybox; see DECISIONS.md 2026-12-27 for the required-checks
-# policy (skipped jobs are reported not-run, never pass).
+# CI for The Undercity Ledger (guide §4). Legal/terminology scans and
+# marker checks run from bootstrap. The Godot import smoke test is live
+# since greybox App A step 1 (Godot 4.8-stable pin, DECISIONS.md 2026-12-27
+# owner decision Q4/Q7). Scene-load, domain-test and export-smoke jobs are
+# still scaffolded in comments and become real at their App A steps; see
+# DECISIONS.md 2026-12-27 for the required-checks policy (skipped jobs are
+# reported not-run, never pass).
 
 name: CI
 
@@ -47,41 +49,44 @@ jobs:
       - name: Verify guide §11/§12 files exist
         run: bash scripts/check-markers.sh
 
-  # --- Scaffolded for greybox (become real jobs once project.godot exists;
-  # --- see DECISIONS.md 2026-12-27 and guide §4):
+  godot-import:
+    name: Godot import smoke test (4.8-stable)
+    runs-on: ubuntu-latest
+    container:
+      image: godotengine/godot:4.8-stable
+    steps:
+      - uses: actions/checkout@8f4b7f84864484a7bf31766abe9204da3cbe65b3 # v4.2.2
+      - name: Headless import (guide App A step 1 export smoke)
+        run: |
+          godot --headless --import
+          test -d .godot || { echo "ERROR: .godot cache missing after import"; exit 1; }
+
+  # --- Still scaffolded (become real at their guide Appendix A steps):
   #
-  # godot-import:
-  #   name: Godot import smoke test
-  #   runs-on: ubuntu-latest
-  #   container: godotengine/godot:<pinned-version>
-  #   steps:
-  #     - uses: actions/checkout@v4
-  #     - run: godot --headless --import
-  #
-  # scene-load:
+  # scene-load:                    # App A step 2
   #   name: Headless scene load test
   #   runs-on: ubuntu-latest
-  #   container: godotengine/godot:<pinned-version>
+  #   container: godotengine/godot:4.8-stable
   #   steps:
   #     - uses: actions/checkout@v4
   #     - run: godot --headless --script tests/scene_load_test.gd
   #
-  # domain-tests:
+  # domain-tests:                  # App A step 3
   #   name: Domain unit tests (dice, tags, damage, saves, loot, XP, economy)
   #   runs-on: ubuntu-latest
-  #   container: godotengine/godot:<pinned-version>
+  #   container: godotengine/godot:4.8-stable
   #   steps:
   #     - uses: actions/checkout@v4
   #     - run: godot --headless --script tests/run_domain_tests.gd
   #
-  # asset-size:
+  # asset-size:                    # first greybox asset commit
   #   name: Asset size budget scan
   #   runs-on: ubuntu-latest
   #   steps:
   #     - uses: actions/checkout@v4
   #     - run: bash scripts/check-asset-sizes.sh
   #
-  # export-smoke:
+  # export-smoke:                  # once export templates are vendored
   #   name: Export build smoke test
   #   runs-on: ubuntu-latest
   #   steps:

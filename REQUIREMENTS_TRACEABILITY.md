@@ -15,10 +15,19 @@ requirement has at least one test or recorded verification (guide §8.2).
 | BOOT-5 | CI workflow early: import smoke, scene load, domain tests, licence manifest, terminology, asset size, export smoke | guide §4 | .github/workflows/ci.yml | CI run on push; game-code jobs scaffolded, not yet required | DONE (scaffold) |
 | BOOT-6 | Release workflow: semver tags, artefacts, release notes, checksums | guide §4 | .github/workflows/release.yml | workflow validates on push; real run at first tag | DONE (scaffold) |
 | BOOT-7 | Legal gates: secrets, personal data, terminology scans | guide §2.5, II.29, App B | scripts/scan-*.sh + CI jobs | CI run on push; self-tests in workflow | DONE |
-| BOOT-8 | Licence placeholder | guide §8.1.1 | LICENSE-MIT, LICENSE-APACHE-2.0, README licence section | human review; owner Q3 | DONE (placeholder) |
+| BOOT-8 | Licence placeholder | guide §8.1.1 | LICENSE-MIT, LICENSE-APACHE-2.0, README licence section | human review; owner Q3 answered 27/12/2026 (MIT + CC BY 4.0) | DONE |
 
 ## Game requirements
 
-Not yet opened. Greybox requirement IDs (GB-*) are created per task when
-the owner approves build start (Q7). Guide §6.2 defines the v0.1.0 scope;
-each task adds its requirement IDs here with test and evidence links.
+Greybox requirement IDs opened after owner build-start approval Q7
+(27/12/2026). Each task PR links its IDs; verification is CI or a
+recorded run (guide §8.2).
+
+| ID | Requirement | Source | Implementation | Verification | Status |
+|----|-------------|--------|----------------|--------------|--------|
+| GB-1 | Pin exact Godot version before greybox | guide §3, owner Q4 | project.godot `config/features` "4.8"; CI container godotengine/godot:4.8-stable; export_presets.cfg | CI godot-import job runs under the pinned image | DONE |
+| GB-2 | Project scaffold: main scene, Compatibility renderer, 720p base | guide App A step 1 | project.godot (gl_compatibility, 1280x720 canvas_items/expand, main scene debug overlay), icon.svg | CI godot-import job passes on the scaffold | DONE |
+| GB-3 | Debug overlay | guide App A step 1 | scenes/ui/debug_overlay.tscn + scripts/presentation/debug_overlay.gd (version/renderer/FPS, F3 toggle, dev builds only) | script loads during headless import; visible check on owner machine | DONE |
+| GB-4 | Export preset for export smoke test | guide App A step 1 | export_presets.cfg (Windows Desktop x86_64 preset, build/ gitignored) | preset parses in CI import job; real export smoke at its App A step | DONE (preset) |
+
+Bootstrap requirements BOOT-1..8 remain in the phase-1 table above.

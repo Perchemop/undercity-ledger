@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0undercity0ledger1"]
+
+[ext_resource type="Script" path="res://scripts/presentation/debug_overlay.gd" id="1_overlay"]
+
+[node name="DebugOverlay" type="CanvasLayer"]
+layer = 100
+
+[node name="Info" type="Label" parent="."]
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 400.0
+offset_bottom = 40.0
+text = "The Undercity Ledger - greybox scaffold"
