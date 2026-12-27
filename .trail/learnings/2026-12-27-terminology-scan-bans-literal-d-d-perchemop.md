@@ -1,5 +1,5 @@
 ---
-title: "Terminology scan bans literal D&D/DDO strings even in rule prose"
+title: "Terminology scan bans the scan-listed legacy product names even in rule prose"
 author: Perchemop
 date: 2026-12-27
 id: l-53c29fbf
@@ -20,7 +20,7 @@ touches:
 ---
 
 ## Decided
-- The forbidden-terminology scan is a literal substring match, so even a sentence *describing* the ban (e.g. "D&D/DDO vocabulary is forbidden") trips it. Rule prose must refer to "the scan-listed legacy tabletop/MMO vocabulary (guide Appendix B)" instead of naming the terms. docs/inspiration.md is the single exempt file (capability-level naming allowed there).
+- The forbidden-terminology scan is a literal substring match, so even a sentence *describing* the ban (a sentence naming the banned terms directly) trips it. Rule prose must refer to "the scan-listed legacy tabletop/MMO vocabulary (guide Appendix B)" instead of naming the terms. docs/inspiration.md is the single exempt file (capability-level naming allowed there).
 ## In the code:
 - scripts/scan-terminology.sh (TERMS array, exclusions: ':!*scan-terminology.sh' ':!docs/inspiration.md')
 - AGENTS.md line ~59 uses the indirect wording.
