@@ -3,6 +3,46 @@
 Work log. Each entry records what ran (CI run ID or verification note),
 per guide §6.3. Newest first.
 
+## 2026-12-27 — Greybox App A step 2: movement, camera, input remap (greybox/step-2 PR)
+
+- **Change:** Pure domain movement math (scripts/domain/movement.gd:
+  per-axis move_toward toward the planar target, final radial clamp,
+  non-finite inputs reset/never propagated, gravity accumulates,
+  saturates at -50 and settles on the floor). Thin CharacterBody3D
+  controller (scripts/presentation/player_controller.gd) with the
+  camera pyramid CameraPivot -> SpringArm3D (4.5 m boom, margin 0.1,
+  self-excluded) -> ThirdPersonCamera plus FirstPersonCamera 0.25 m
+  forward of the pivot (F1 toggle, +/-75 deg pitch clamp, mouse
+  capture with Esc release). Camera-relative WASD/arrow movement,
+  6 m/s clamp, idle deceleration; gamepad left-stick stub with a 0.2
+  deadzone. Runtime input remap layer (scripts/presentation/input_
+  remapper.gd): five actions in project.godot [input], erase-then-add
+  rebind, ConfigFile persistence to user://, reload restores. Greybox
+  test room (scenes/greybox/test_room.tscn: 24x24 floor, four 4 m
+  walls, three obstacles, directional light, player spawn) with the F2
+  overlay<->room switch in the debug overlay; overlay bindings readout
+  and greybox-phase visibility (DECISIONS.md).
+- **Requirement IDs:** GB-5..GB-9 (REQUIREMENTS_TRACEABILITY.md, all
+  REVIEW until the green run lands).
+- **Tests run:** TDD red run 52102032060 (commit 13651c9): "Headless
+  scene load test" failed exactly as expected (implementation files
+  absent, dynamic-load test compiles); the other five checks passed on
+  the same run. Green run for the implementation commit: pending —
+  recorded in the post-merge ledger update. Local scans before push:
+  terminology, secret, personal-data all clean (no Godot binary on
+  this machine, hard build rule — import and tests run only in CI).
+- **Rendered evidence:** n/a (owner exercises F1/F2/F3 and the
+  movement feel on the Windows desktop export artefact).
+- **Performance evidence:** n/a (no scene complexity yet).
+- **Clean-room/licence check:** all new files original; scans green.
+- **Known limitation:** the camera_toggle_view action is declared,
+  listed and persisted by the remapper layer, but the controller
+  toggles the view on the raw F1 key — rebinding the action does not
+  yet affect the toggle; wiring the toggle through the action is a
+  later slice.
+- **Next:** flip GB-5..GB-9 REVIEW->DONE with the green run ID after
+  the merge; owner playtest pass on the export artefact.
+
 ## 2026-12-27 — Greybox App A step 1: scaffold (greybox/scaffold PR)
 
 - **Change:** Owner decisions Q1-Q9 recorded (DECISIONS.md,
