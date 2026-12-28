@@ -5,6 +5,55 @@ project-owner approval; agents propose via `docs/process-feedback.md` or a
 PR discussion. Labels `[Decision]` / `[Open]` / `[Assumption]` per the
 guide.
 
+## 2026-12-28: game-guide.md 28/12 update reviewed; repo records synced
+
+- **Decision**: The project owner updated `~/game-guide.md` on
+  28/12/2026 (1198 lines; design v6 unchanged). Full review done; deltas
+  applied to the repo: (1) agent runtime is **OpenCode**, not jcode —
+  the owner switched back on 27/12/2026 because jcode kept stalling and
+  locking out use (guide §Runtime); AGENTS.md and
+  docs/current-model-map.md updated, the Q5 jcode record kept as
+  history. (2) The guide's "Status" line ("No build approved. Greybox
+  starts only after the project owner approves build start") is stale
+  relative to the recorded Q7 approval (entry below, 2026-12-27); the
+  repo AGENTS.md status section now reflects the approval and steps 1–2
+  complete. The guide file itself is owner-owned; the proposed
+  replacement text is below for owner approval — agents do not edit the
+  guide. (3) The 28/12 inspiration notes (Bellfall VFX, multiplayer
+  eight words, unslop castle siege, graphics thirteen terms) and four
+  27/12 notes not yet recorded (Mythic Valour clouds, game-feel nine
+  words, scary twelve words, Emberbound colour-pop) are recorded at
+  capability level in docs/inspiration.md. (4) The workflow-polish
+  audit package (repo-local skills, `tools/verify`, evidence loop) is
+  deferred: guide §19 requires zero marketplace skills/plugins for
+  greybox and §15 forbids installing skills without owner approval plus
+  licence/security check; tracked as backlog in PROGRESS.md to revisit
+  when a slice needs rendered-evidence tooling. (5) CI coverage
+  confirmed compliant as-is: the phased scaffold policy (2026-12-27
+  entry) stands; the asset-size scan activates at the first greybox
+  asset commit; export verification runs through release-export.yml
+  plus the scaffolded export-smoke job. (6) Trail adoption completed
+  for the OpenCode runtime: the previously uncommitted AGENTS.md trail
+  context block and the new `opencode.json` (trail MCP via `trail mcp`;
+  no machine-specific paths, house rule 12) are committed here;
+  `.claude/settings.json`, `.trail/hook.cjs` and the learnings were
+  already tracked; per-user/generated artefacts stay ignored
+  (`.git/info/exclude`, `.trail/.gitignore`).
+- **Proposed guide text** (owner may apply or reject): replace the
+  Status line with "Status. Design v6 approved 26/12/2026. Greybox build
+  start approved by the owner 27/12/2026 (Q7, conditional on gates
+  passing). Steps 1–2 merged; next: owner playtest, then Appendix A
+  step 3."
+- **Rationale**: the guide is the single source of truth but is
+  owner-owned ("changes go through project-owner approval and
+  DECISIONS.md"); the repo tracking files are the working record and
+  must not contradict the recorded decisions. Runtime and status drift
+  between guide and repo would confuse every future session (guide
+  §5.4.6).
+- **Scope**: AGENTS.md (edits + trail block), docs/current-model-map.md,
+  docs/inspiration.md, this file, PROGRESS.md, CHANGELOG.md,
+  opencode.json. No code, no CI, no guide edit.
+
 ## 2026-12-27: Debug overlay visible in greybox builds
 
 - **Decision**: `scripts/presentation/debug_overlay.gd` sets
