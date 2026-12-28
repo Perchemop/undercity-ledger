@@ -3,6 +3,35 @@
 Work log. Each entry records what ran (CI run ID or verification note),
 per guide §6.3. Newest first.
 
+## 2026-12-29 — Greybox App A step 5: Combat checks (playable combat proof) (greybox/step-5-combat-checks PR)
+
+- **Change**: Playable combat proof in the test room — enemy dummy
+  with health (100 HP) and armour rating (12), attack outcome feedback
+  bands (miss/graze/hit/critical), combat log with dice maths breakdown,
+  health/death/reset state, hostile input rejection. Way kit abilities
+  usable in sequence against the dummy. No initiative system (out of
+  scope per owner direction 2026-12-28). scripts/domain/enemy_dummy.gd +
+  scripts/domain/combat_log.gd + scripts/presentation/combat_feedback.gd.
+  TDD per guide §5.6.4.
+- **Requirement IDs**: GB-19..GB-24 (see REQUIREMENTS_TRACEABILITY.md;
+  ticket docs/tickets/GB-19-combat-checks.md).
+- **Tests run**: CI run 52367010731 (head 7fedfb4): SUCCESS, all 10
+  checks pass; "Combat checks unit tests (GB-19..GB-24)" newly required
+  in .ci-required.txt. All 7 test functions (AC1-AC7) executed
+  successfully in headless Godot 4.8.
+- **Result**: pending merge (PR #19 open, CI green; approval pack
+  prepared, awaiting owner playtest).
+- **Rendered evidence**: pending owner playtest on Windows export
+  artefact — dummy visible, ability feedback, combat log, health
+  decrement, death/reset.
+- **Performance evidence**: n/a — pure domain layer + presentation
+  helpers, no frame-loop work added (guide §3 budgets untouched).
+- **Clean-room/licence check**: original terminology and numbers; no
+  assets or dependencies; terminology/secret/personal-data scans green
+  in the green run.
+- **Next**: owner playtest and approval, then merge PR #19; proceed to
+  step 6 (initiative system or parry/dodge per owner priority).
+
 ## 2026-12-28 — Greybox App A step 4: Way kits and skill-tree ledger (greybox/step-4-way-kits PR)
 
 - **Change**: The three prototype Way kits (Doorward, Lanternwright,
