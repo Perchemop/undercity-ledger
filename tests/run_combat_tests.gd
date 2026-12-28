@@ -55,7 +55,7 @@ func _check_enemy_dummy() -> void:
 	if Dummy == null:
 		return
 	
-	var dummy := Dummy.new()
+	var dummy = Dummy.new()
 	_expect(dummy.health == 100, "dummy must start at 100 HP (got %d)" % dummy.health)
 	_expect(dummy.armour_rating == 12, "dummy must start at AR 12 (got %d)" % dummy.armour_rating)
 	_expect(not dummy.is_dead, "dummy must start alive")
@@ -69,7 +69,7 @@ func _check_armour_integration() -> void:
 	if CombatDice == null or DamagePipeline == null:
 		return
 	
-	var dummy := load("res://scripts/domain/enemy_dummy.gd").new()
+	var dummy = load("res://scripts/domain/enemy_dummy.gd").new()
 	var attack := {
 		"atk_bonus": 5,
 		"ability_name": "test_strike"
@@ -97,7 +97,7 @@ func _check_attack_feedback() -> void:
 	if CombatFeedback == null:
 		return
 	
-	var feedback := CombatFeedback.new()
+	var feedback = CombatFeedback.new()
 	
 	# Test each outcome band
 	var miss_fb: Dictionary = feedback.format_outcome("miss", 8, 12, 0)
@@ -123,7 +123,7 @@ func _check_combat_log() -> void:
 	if CombatLog == null:
 		return
 	
-	var log := CombatLog.new()
+	var log = CombatLog.new()
 	_expect(log.entries.size() == 0, "fresh log must be empty")
 	
 	var entry := {
@@ -152,15 +152,15 @@ func _check_ability_sequence() -> void:
 	if WayKits == null:
 		return
 	
-	var kit := WayKits.new()
-	var dummy := load("res://scripts/domain/enemy_dummy.gd").new()
-	var log := load("res://scripts/domain/combat_log.gd").new()
+	var kit = WayKits.new()
+	var dummy = load("res://scripts/domain/enemy_dummy.gd").new()
+	var log = load("res://scripts/domain/combat_log.gd").new()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 123
 	
 	# Fire two abilities in sequence
-	var ability1 := kit.get_ability("doorward", "strike")
-	var ability2 := kit.get_ability("doorward", "guard")
+	var ability1 = kit.get_ability("doorward", "strike")
+	var ability2 = kit.get_ability("doorward", "guard")
 	
 	_expect(ability1 != null and ability2 != null, "abilities must exist")
 	if ability1 == null or ability2 == null:
@@ -175,7 +175,7 @@ func _check_ability_sequence() -> void:
 
 func _check_health_death_reset() -> void:
 	# AC6: Health/death/reset state
-	var dummy := load("res://scripts/domain/enemy_dummy.gd").new()
+	var dummy = load("res://scripts/domain/enemy_dummy.gd").new()
 	_expect(dummy.health == 100, "dummy must start at 100 HP")
 	_expect(not dummy.is_dead, "dummy must start alive")
 	
@@ -198,7 +198,7 @@ func _check_health_death_reset() -> void:
 
 func _check_hostile_inputs() -> void:
 	# AC7: Hostile inputs reject without crashing
-	var dummy := load("res://scripts/domain/enemy_dummy.gd").new()
+	var dummy = load("res://scripts/domain/enemy_dummy.gd").new()
 	
 	# Negative health should clamp to 0
 	dummy.health = -50
@@ -214,7 +214,7 @@ func _check_hostile_inputs() -> void:
 	_expect(dummy.health == 100, "negative damage must not increase health")
 	
 	# Combat log with null entry should reject
-	var log := load("res://scripts/domain/combat_log.gd").new()
+	var log = load("res://scripts/domain/combat_log.gd").new()
 	var initial_size: int = log.entries.size()
 	log.append(null)
 	_expect(log.entries.size() == initial_size, "null entry must be rejected")
