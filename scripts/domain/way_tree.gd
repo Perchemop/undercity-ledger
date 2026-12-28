@@ -5,8 +5,9 @@ extends RefCounted
 ## / Utility branches of three nodes costing 1-3 action points; a full
 ## branch (6 AP) flags branch mastery, 8 AP in the Way flags prestige
 ## tier I. 4 AP per character level (24 by level 6). Spending validates
-## the node's declared cost, rejects duplicates, unknown nodes and
-## over-spend; refunds exist only through respec (prototype: free, full).
+## the node's cost against the tree (the tree is the price authority),
+## rejects duplicates, unknown nodes and over-spend; refunds exist only
+## through respec (prototype: free, full).
 ## Original terminology only (guide Appendix B). Hostile inputs clamp to
 ## safe values and unknown Ways are rejected, never propagated
 ## (guide §2.6).
@@ -131,7 +132,8 @@ func new_ledger(way: String) -> Dictionary:
 
 ## Attempts to buy `node` into `ledger` from an `ap_pool` of unspent
 ## points. Rejection order: unknown node, bad cost, duplicate, then
-## insufficient AP. Returns {"result", "ledger"}; a rejected spend leaves
+## insufficient AP. The tree is the price authority; costs declared by the
+## caller are ignored. Returns {"result", "ledger"}; a rejected spend leaves
 ## the ledger unchanged and the input is never mutated.
 func spend(ledger: Dictionary, node: Dictionary, ap_pool: int) -> Dictionary:
 	if ledger.is_empty() or not ledger.has("way"):
@@ -141,7 +143,8 @@ func spend(ledger: Dictionary, node: Dictionary, ap_pool: int) -> Dictionary:
 	if branch == "":
 		return {"result": "rejected_unknown_node", "ledger": ledger}
 
-	var cost := node_cost(node)
+	var canonical := _canonical_node(ledger.get("way", ""), node_id)
+	var cost := node_cost(canonical)
 	if cost < COST_MIN or cost > COST_MAX:
 		return {"result": "rejected_bad_cost", "ledger": ledger}
 
@@ -187,6 +190,19 @@ func _branch_of(way: String, node_id: String) -> String:
 			if (node as Dictionary).get("id", "") == node_id:
 				return branch
 	return ""
+
+
+## Returns the canonical node dict from the tree, or {} if not found.
+## The tree is the price authority; callers cannot forge costs.
+func _canonical_node(way: String, node_id: String) -> Dictionary:
+	if not WAYS.has(way):
+		return {}
+	var tree: Dictionary = _TREES[way]
+	for branch in BRANCHES:
+		for node in tree.get(branch, []):
+			if (node as Dictionary).get("id", "") == node_id:
+				return node as Dictionary
+	return {}
 
 
 func _has_node(ledger: Dictionary, node_id: String) -> bool:

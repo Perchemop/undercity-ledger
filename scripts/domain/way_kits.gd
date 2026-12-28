@@ -223,7 +223,7 @@ func resolve(way: String, level: int, ctx: Dictionary) -> Dictionary:
 	match ability.get("kind", ""):
 		"passive":
 			result["passive"] = (ability.get("passive", {}) as Dictionary).duplicate(true)
-			result["tag_state"] = ctx.get("tag_state", {})
+			result["tag_state"] = _state_of(ctx)
 			return result
 		"active":
 			return _resolve_active(way, ability, ctx, result)
@@ -263,7 +263,8 @@ func _resolve_active(way: String, ability: Dictionary, ctx: Dictionary, result: 
 
 ## Instant abilities: the check decides first (guide §III.31 pillar 1),
 ## execution second — attack roll, then damage, then control / prime /
-## detonate in that order.
+## detonate in that order. Control and prime require a connect (hit or
+## graze); a miss is a clean miss with no control, no prime, and no tag.
 func _resolve_instant(way: String, ability: Dictionary, ctx: Dictionary, result: Dictionary) -> Dictionary:
 	var rng := _rng_of(ctx)
 	var state := _state_of(ctx)
@@ -283,15 +284,16 @@ func _resolve_instant(way: String, ability: Dictionary, ctx: Dictionary, result:
 		raw = _roll(ability.get("dice", ""), _attr(ctx, attr), rng)
 		result["damage"] = _pipeline.resolve(raw, _damage_context(ctx, attack), rng)
 
+	var connected: bool = attack.get("outcome") != CombatTypes.OUTCOME_MISS
 	var control: Dictionary = ability.get("control", {})
-	if not control.is_empty():
+	if connected and not control.is_empty():
 		result["control"] = control.duplicate(true)
 	if ability.get("aim_ms", 0) > 0:
 		result["aim_ms"] = CombatTypes.safe_int(ability, "aim_ms", 0)
 	if ability.get("area_m", 0) > 0:
 		result["area_m"] = CombatTypes.safe_int(ability, "area_m", 0)
 
-	if ability.get("primes", "") != "":
+	if connected and ability.get("primes", "") != "":
 		var prime := _tags.prime(state, ability.get("primes", ""), _now(ctx), _is_boss(ctx), way)
 		state = prime.get("state", state)
 		result["prime"] = {"result": prime.get("result", ""), "tag": ability.get("primes", "")}
@@ -384,7 +386,7 @@ func _target(ctx: Dictionary) -> Dictionary:
 
 
 func _state_of(ctx: Dictionary) -> Dictionary:
-	var state = ctx.get("tag_state", {})
+	var state = ctx.get("tag_state", null)
 	if state is Dictionary:
 		return state
 	return _tags.new_state()

@@ -62,7 +62,7 @@ actor/enemy record; they never create or consume tags.
   Intellect/Spirit, Vaultshot Agility/Perception-skill lean), resource bases
   (health/stamina/focus), and the six-level ability table above. Unknown Way
   or level outside 1–6 is rejected, never propagated.
-- **GB-16 Skill tree ledger.** `way_tree.gd`: spend(nodes, ap_pool) with node
+- **GB-16 Skill tree ledger.** `way_tree.gd`: spend(ledger, node, ap_pool) with node
   cost 1–3, reject over-spend and unknown nodes, branch mastery flag at 6 AP
   in a branch, prestige-tier-I eligibility at 8 AP in the Way, refunds only
   via the respec entry point (prototype: free, full refund).

@@ -137,7 +137,7 @@ func _check_way_tree() -> void:
 				_expect(cost >= 1 and cost <= 3, "'%s' %s node cost must be 1-3 (got %d)" % [way, branch, cost])
 				_expect(not (node.get("modifies", {}) as Dictionary).is_empty(), "'%s' %s node must declare what it modifies" % [way, branch])
 				total += cost
-			_expect(total >= 6, "'%s' %s full branch must reach the 6-AP mastery bar (got %d)" % [way, branch, total])
+			_expect(total == 6, "'%s' %s full branch must sum to exactly 6 AP (got %d)" % [way, branch, total])
 	# Ledger basics and rejection paths.
 	var ledger: Dictionary = tree.new_ledger("doorward")
 	_expect(not ledger.is_empty(), "new_ledger('doorward') must return a ledger")
@@ -164,18 +164,25 @@ func _check_way_tree() -> void:
 	# Review round 1: the tree, not the caller, is the price authority —
 	# a declared cost below the canonical price is rejected.
 	var ap_before: int = ledger.get("ap_spent", -1)
-	var forged: Dictionary = tree.spend(ledger, {"id": (off[2] as Dictionary).get("id", ""), "cost": 1}, 24)
+	var off2: Dictionary = off[2] if off.size() > 2 and off[2] is Dictionary else {}
+	var forged: Dictionary = tree.spend(ledger, {"id": off2.get("id", ""), "cost": 1}, 24)
 	_expect(forged.get("result") == "rejected_bad_cost", "a forged below-price cost must be rejected (got %s)" % forged.get("result"))
-	_expect((forged.get("ledger") as Dictionary).get("ap_spent", -1) == ap_before, "a rejected forged spend must leave the ledger untouched")
+	var forged_ledger: Dictionary = forged.get("ledger") if forged.get("ledger") is Dictionary else {}
+	_expect(forged_ledger.get("ap_spent", -1) == ap_before, "a rejected forged spend must leave the ledger untouched")
 	# Full branch: 6 AP in offence flags branch mastery (guide line 715).
-	var full_branch: Dictionary = tree.spend(tree.spend(ledger, off[1], 24).get("ledger"), off[2], 24)
-	ledger = full_branch.get("ledger")
+	var off1: Dictionary = off[1] if off.size() > 1 and off[1] is Dictionary else {}
+	var step1: Dictionary = tree.spend(ledger, off1, 24)
+	var ledger_after_off1: Dictionary = step1.get("ledger") if step1.get("ledger") is Dictionary else ledger
+	var full_branch: Dictionary = tree.spend(ledger_after_off1, off2, 24)
+	ledger = full_branch.get("ledger") if full_branch.get("ledger") is Dictionary else ledger_after_off1
 	_expect(full_branch.get("result") == "spent", "branch nodes 2-3 must be spendable")
 	_expect(tree.has_branch_mastery(ledger, "offence"), "6 AP in offence must flag branch mastery")
 	_expect(tree.has_branch_mastery(ledger, "defence") == false, "untouched branch must not be mastered")
 	# 8 AP in the Way flags prestige tier I (guide line 715).
-	var defn: Array = (nodes.get("defence") as Array)
-	ledger = (tree.spend(ledger, defn[0], 24).get("ledger"))
+	var defn: Array = nodes.get("defence") if nodes.get("defence") is Array else []
+	var def0: Dictionary = defn[0] if defn.size() > 0 and defn[0] is Dictionary else {}
+	var def_spend: Dictionary = tree.spend(ledger, def0, 24)
+	ledger = def_spend.get("ledger") if def_spend.get("ledger") is Dictionary else ledger
 	_expect(tree.prestige_tier_i(ledger) == false, "7 AP in the Way must not flag prestige tier I")
 	var util: Array = (nodes.get("utility") as Array)
 	ledger = (tree.spend(ledger, util[0], 24).get("ledger"))
@@ -232,7 +239,7 @@ func _check_ability_resolution() -> void:
 	# exposed tag in place (tag_system.gd "missed_cooldown" path).
 	var primed_exposed: Dictionary = (tags.prime(tags.new_state(), "exposed", 0, false, "vaultshot") as Dictionary).get("state")
 	var cooled: Dictionary = (tags.detonate(primed_exposed, "soaked", "lanternwright", "vaultshot", "companion", 1000, false, 0) as Dictionary)
-	_expect(cooled.get("result") == "missed_cooldown" or cooled.get("result") == "detonated", "seeding detonator cooldown via the tag system must resolve (got %s)" % cooled.get("result"))
+	_expect(cooled.get("result") == "missed_cooldown", "seeding detonator cooldown via the tag system must resolve to missed_cooldown (got %s)" % cooled.get("result"))
 	var cooled_state: Dictionary = (cooled.get("state") as Dictionary)
 	var blocked_ctx: Dictionary = _resolve_context({"actor": _actor({"intellect": 2}), "tag_state": cooled_state, "now_ms": 3000, "d20": 12, "rng": _rng(24), "relation": "cross_way"})
 	var blocked: Dictionary = kits.resolve("lanternwright", 6, blocked_ctx)
