@@ -10,9 +10,9 @@ Stub until after v0.1.0 (guide §0).
 
 | Metric | Value | Evidence |
 |--------|-------|----------|
-| Phase | 2: Greybox, App A step 1 (scaffold) | this commit |
-| Feature breadth | 0% | no game capabilities implemented |
-| Ready-for-work | 0% | step 2 tasks not yet speced |
+| Phase | 2: Greybox — step 2 done, step 3 (domain module) in progress | PR #10 (step 2), this commit (step 3 spec) |
+| Feature breadth | qualitative: 4 greybox capabilities verified (movement, camera, input remap, test room); inventory % pending `docs/capability-inventory.md` (guide §11) | `tests/scene_load_test.gd` green, CI run 52104947897 |
+| Ready-for-work | step 3 speced + ticketed (GB-10..GB-13) | `docs/specs/greybox-step-3-domain-dice-tag-damage.md`, `docs/tickets/GB-10-domain-dice-tag-damage.md` |
 
 ## Milestones (staged)
 
@@ -34,8 +34,9 @@ Stub until after v0.1.0 (guide §0).
 
 - [x] App A step 1: Godot 4.8-stable pin, project.godot scaffold,
       debug overlay, Windows export preset, CI godot-import job
-- [ ] App A step 2: movement, third-person camera, first-person offset
-      test, input remapping stub
+- [x] App A step 2: movement, third-person camera, first-person offset
+      test, input remapping stub (PR #10, squash c9a020c, CI run
+      52104947897; ledger PR #11)
 - [ ] App A step 3: pure domain dice/tag/damage module with unit tests
 - [ ] App A step 4: Doorward, Lanternwright, Vaultshot kits level 1-6
       (owner Q9: these three first)

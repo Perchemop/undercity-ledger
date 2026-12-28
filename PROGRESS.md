@@ -3,6 +3,43 @@
 Work log. Each entry records what ran (CI run ID or verification note),
 per guide §6.3. Newest first.
 
+## 2026-12-28 — Greybox App A step 3: pure domain dice/tag/damage module (greybox/step-3-domain PR)
+
+- **Change**: Implemented the four pure domain scripts behind the
+  step-3 harness: combat_types.gd (shared constants + hostile-input
+  helpers), combat_dice.gd (resolve_attack margin bands, natural-1/20
+  rules, confirm_critical), damage_pipeline.gd (obscurement pre-miss
+  chance, saved critical guard, armour -> type -> resistance -> ward
+  layer order), tag_system.gd (prime/refresh/expiry, cross-Way
+  detonation, per-Way 6 s cooldown, boss 100/80/60 sliding-window
+  payoff + tag conversion). TDD per guide §5.6.4: the harness landed
+  red first, then the implementation turned it green.
+- **Requirement IDs**: GB-10..GB-13 (see REQUIREMENTS_TRACEABILITY.md;
+  ticket docs/tickets/GB-10-domain-dice-tag-damage.md).
+- **Tests run**: TDD red run 52243146889 (head d31b9b0): "Domain unit
+  tests (dice, tags, damage)" failed with exactly the three expected
+  "script missing" errors (combat_dice.gd, damage_pipeline.gd,
+  tag_system.gd); the other six required checks were green. Green run
+  52246680837 (head 02ce688): all seven checks pass — repo markers,
+  secret scan, personal-data scan, Godot import smoke (4.8), domain
+  unit tests, forbidden-terminology scan, headless scene-load test.
+- **Result**: pass.
+- **Review**: reviewer round 1 (2026-12-28, on head 67f104a) returned
+  REQUEST CHANGES: the sixth tag kind (Soaked) was missing, natural 20
+  was not an automatic hit, non-finite context values could propagate,
+  and the traceability rows claimed DONE pre-merge. All four resolved
+  in the follow-up commit — six-kind prime + nat-20-vs-armour-25 +
+  INF/NaN + blocked-outcome harness cases added, rows back to REVIEW
+  pending the squash ID, contract errata recorded in DECISIONS.md and
+  the spec's new Errata section.
+- **Rendered evidence**: n/a (pure domain scripts, no UI surface).
+- **Performance evidence**: n/a.
+- **Clean-room/licence check**: original terminology only (guide
+  Appendix B); forbidden-terminology scan green in CI.
+- **Next**: reviewer pass, merge, ledger PR recording the squash SHA;
+  then the camera-toggle rebind fix (raw F1 bypasses the remappable
+  action — new surgical ticket).
+
 ## 2026-12-28 — game-guide.md 28/12 update: full review + repo sync (docs PR)
 
 - **Change**: Owner updated `~/game-guide.md` (28/12/2026); reviewed in

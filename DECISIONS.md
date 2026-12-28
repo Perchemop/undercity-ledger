@@ -5,6 +5,60 @@ project-owner approval; agents propose via `docs/process-feedback.md` or a
 PR discussion. Labels `[Decision]` / `[Open]` / `[Assumption]` per the
 guide.
 
+## 2026-12-28: step-3 domain rules — per-Way detonation cooldown, CombatTypes shared constants, deterministic time
+
+- **Decision**: (1) The 6 s detonation cooldown is tracked per source
+  Way (`state.cooldowns[source_way]`), not as one global cooldown.
+  (2) Shared constants and hostile-input helpers live in
+  scripts/domain/combat_types.gd as `class_name CombatTypes` (a global
+  class registered during CI import); the three rule modules carry no
+  `class_name` and are loaded by path from tests, so the harness
+  compiles while the implementation is absent (TDD red). (3) All time
+  is explicit milliseconds injected by the caller — the domain never
+  reads the clock. (4) `detonate()` takes `target_way` and matches the
+  tag by (tag, way); a same-Way chain returns `not_a_detonation` with
+  no consumption and no cooldown.
+- **Rationale**: (1) A single global timer would make the boss 100/80/60
+  chain unreachable — a second boss detonation inside 6 s would be
+  rejected before the window logic runs; per-Way cooldowns satisfy the
+  guide's cooldown rule and the diminishing-payoff chain together.
+  (2) Path-loading kept the red phase honest: run 52243146889 failed
+  with exactly three "script missing" errors. (3) Determinism: the
+  harness and future replay tests must be reproducible; the damage
+  pipeline receives an injected RandomNumberGenerator only for
+  obscurement. (4) Matches the harness contract exactly; `target_way`
+  removes the dead-parameter ambiguity.
+- **Scope**: scripts/domain/*.gd, tests/run_domain_tests.gd,
+  docs/tickets/GB-10-domain-dice-tag-damage.md.
+
+## 2026-12-28: step-3 review round 1 — six tag kinds restored, natural-20 auto-hit, finite guards, contract errata recorded
+
+- **Decision**: Reviewer round 1 (REQUEST CHANGES) resolved: (1) Soaked
+  restored as the sixth primable tag (KNOWN_TAGS in the guide's listed
+  order); (2) natural 20 is an automatic hit regardless of armour
+  rating, judged before the margin bands (critical threat unchanged);
+  (3) safe_int/safe_float reject non-finite floats — INF/NaN fall back
+  to the default instead of propagating; (4) the four traceability rows
+  return to REVIEW (green CI run pending) until the merge records the
+  squash ID. Contract errata are recorded (and in the spec's new Errata
+  section) rather than silently diverged: flag-based blocked outcome
+  (no OUTCOME_BLOCKED — a fully blocked hit keeps outcome "hit" with
+  blocked true), scalar type_reduction/energy_resistance pre-resolved
+  by the caller, detonate signature taking base_damage instead of rng,
+  state shape {tags, cooldowns, boss_log} with per-entry way and a way
+  parameter on prime, no_active_tags also starting the Way cooldown,
+  unknown source paying 1.0x, the consumed tag not echoed, and graze
+  feedback coming from the dice stage.
+- **Rationale**: AC1 and AC3 are the guide's binding contract — the
+  initial implementation dropped a tag kind and let natural 20 degrade
+  to a graze; the reviewer caught both plus an NaN propagation path
+  (floori over NaN is platform garbage). OUTCOME_BLOCKED is deferred to
+  the step 7-8 combat-check slice if a distinct outcome value proves
+  needed; the harness pins the flag semantics meanwhile.
+- **Scope**: scripts/domain/combat_types.gd, combat_dice.gd;
+  tests/run_domain_tests.gd; REQUIREMENTS_TRACEABILITY.md;
+  docs/specs/greybox-step-3-domain-dice-tag-damage.md (Errata).
+
 ## 2026-12-28: game-guide.md 28/12 update reviewed; repo records synced
 
 - **Decision**: The project owner updated `~/game-guide.md` on
