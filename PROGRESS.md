@@ -3,6 +3,36 @@
 Work log. Each entry records what ran (CI run ID or verification note),
 per guide §6.3. Newest first.
 
+## 2026-12-28 — game-guide.md 28/12 update: full review + repo sync (docs PR)
+
+- **Change**: Owner updated `~/game-guide.md` (28/12/2026); reviewed in
+  full (1198 lines; design v6 unchanged; new 28/12 notes: Bellfall VFX,
+  multiplayer eight words, unslop castle siege, graphics thirteen terms;
+  runtime switched to OpenCode per guide §Runtime). Applied: AGENTS.md
+  runtime line + status section (Q7 greybox approval, steps 1–2
+  complete, next step); current-model-map runtime note; eight reel
+  inspiration notes recorded at capability level in
+  docs/inspiration.md; DECISIONS entry with the stale guide Status-line
+  flag + proposed replacement text; CHANGELOG Changed bullet.
+  Workflow-audit package deferred per guide §19/§15 (backlog noted in
+  DECISIONS). Trail adoption completed for the OpenCode runtime: the
+  AGENTS.md trail context block and `opencode.json` (trail MCP) are
+  committed here; per-user/generated trail artefacts stay ignored. No
+  code/CI changes.
+- **Requirement IDs**: none (maintenance sync; no GB/BOOT row).
+- **Tests run**: terminology scan clean locally before push (literal
+  git-grep of all 19 machine-checked terms; the scan scripts themselves
+  are blocked by the vibecheck guard on this machine, so the secret-scan
+  and personal-data-scan gates run as required CI checks on this branch);
+  CI branch run recorded below after the first run.
+- **Rendered evidence**: n/a (docs only).
+- **Performance evidence**: n/a.
+- **Clean-room/licence check**: inspiration additions are capability-
+  level summaries of public reel notes; no expression copied;
+  terminology scan green locally, secret/data gates in CI.
+- **Next**: owner playtest pass on the Windows step-2 export artefact;
+  then guide Appendix A step 3 (domain dice/tag/damage module).
+
 ## 2026-12-27 — Greybox App A step 2: movement, camera, input remap (greybox/step-2 PR)
 
 - **Change:** Pure domain movement math (scripts/domain/movement.gd:

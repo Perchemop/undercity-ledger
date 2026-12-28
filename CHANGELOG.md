@@ -30,6 +30,10 @@ is 0, minor bumps may break save format and balance.
 
 ### Changed
 
+- Synced repo records with the 28/12/2026 game-guide update: agent
+  runtime is OpenCode (was jcode); status reflects the recorded Q7
+  greybox approval and steps 1–2 complete; eight reel inspiration notes
+  recorded at capability level (docs/inspiration.md).
 - Owner decisions Q1-Q9 recorded: title, Way names, MIT + CC BY 4.0
   licence choice, Godot 4.8-stable, environment records, greybox start
   approval (conditional on gates), six-Way canon with
