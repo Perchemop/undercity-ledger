@@ -3,9 +3,10 @@
 # since greybox App A step 1 (Godot 4.8-stable pin, DECISIONS.md 2026-12-27
 # owner decision Q4/Q7). The scene-load job went real at App A step 2
 # (TDD: the test lands red first, the implementation turns it green —
-# red/green run IDs recorded in PROGRESS.md); domain-test and export-smoke
-# jobs are still scaffolded in comments and become real at their App A
-# steps; see DECISIONS.md 2026-12-27 for the required-checks policy
+# red/green run IDs recorded in PROGRESS.md); the domain-test job went
+# real at App A step 3 (name corrected to what actually runs — saves,
+# loot, XP and economy are later steps); export-smoke is still
+# scaffolded; see DECISIONS.md 2026-12-27 for the required-checks policy
 # (skipped jobs are reported not-run, never pass).
 
 name: CI
@@ -78,15 +79,21 @@ jobs:
       - name: Scene-load, input and pure-domain test
         run: godot --headless --script tests/scene_load_test.gd
 
+  domain-tests:
+    name: Domain unit tests (dice, tags, damage)
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.8
+    steps:
+      - uses: actions/checkout@8f4b7f84864484a7bf31766abe9204da3cbe65b3 # v4.2.2
+      - name: Headless import (build .godot cache and class registry)
+        run: |
+          godot --version
+          godot --headless --import
+      - name: Domain unit tests (dice, tags, damage)
+        run: godot --headless --script tests/run_domain_tests.gd
+
   # --- Still scaffolded (become real at their guide Appendix A steps):
-  #
-  # domain-tests:                  # App A step 3
-  #   name: Domain unit tests (dice, tags, damage, saves, loot, XP, economy)
-  #   runs-on: ubuntu-latest
-  #   container: barichello/godot-ci:4.8
-  #   steps:
-  #     - uses: actions/checkout@v4
-  #     - run: godot --headless --script tests/run_domain_tests.gd
   #
   # asset-size:                    # first greybox asset commit
   #   name: Asset size budget scan

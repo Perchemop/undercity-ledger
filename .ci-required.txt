@@ -3,11 +3,12 @@
 # Skipped/cancelled/ignored jobs are reported not run, never pass.
 #
 # The scene-load job is required since App A step 2 (greybox movement/
-# camera/input slice). The domain-test job is still scaffolded in ci.yml
-# and is added here the day it first runs for real (DECISIONS.md
+# camera/input slice). The domain-tests job is required since App A
+# step 3 (added the day it first runs for real, DECISIONS.md
 # 2026-12-27).
 Forbidden terminology scan
 Secret scan
 Personal data scan
 Repo markers (docs and templates present)
 Headless scene load test
+Domain unit tests (dice, tags, damage)
