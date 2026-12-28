@@ -201,7 +201,7 @@ func _check_ability_resolution() -> void:
 	_expect(haul_attack.get("outcome") == "hit", "Chain Haul at d20 20 must hit (got %s)" % haul_attack.get("outcome"))
 	var haul_state: Dictionary = (haul.get("tag_state") as Dictionary)
 	_expect(((haul_state.get("tags") as Array).size()) == 1, "primed Cracked must leave exactly one tag")
-	_expect(((haul_state.get("tags") as Array)[0] as Dictionary).get("kind") == "cracked", "Chain Haul must leave a Cracked tag (got %s)" % ((haul_state.get("tags") as Array)[0] as Dictionary).get("kind"))
+	_expect(((haul_state.get("tags") as Array)[0] as Dictionary).get("tag") == "cracked", "Chain Haul must leave a Cracked tag (got %s)" % ((haul_state.get("tags") as Array)[0] as Dictionary).get("tag"))
 	# Damage band: 2d4 (2-8) + Might 4 vs armour 0.
 	var haul_damage: Dictionary = haul.get("damage", {})
 	var dealt: int = haul_damage.get("health_damage", -1)
@@ -220,9 +220,12 @@ func _check_ability_resolution() -> void:
 	var verdict_det: Dictionary = verdict.get("detonation", {})
 	_expect(verdict_det.get("result") == "detonated", "Radiant Verdict on Exposed must detonate (got %s)" % verdict_det.get("result"))
 	_expect(is_equal_approx(verdict_det.get("payoff_multiplier"), 1.5), "cross-Way detonation must pay 1.50 (got %s)" % verdict_det.get("payoff_multiplier"))
-	# Detonator cooldown inside 6000 ms: no detonation, tag retained.
+	# Detonator cooldown inside 6000 ms: no detonation, tag retained. The
+	# cooldown is seeded by a MISSED detonator attempt (a tag the state
+	# does not hold): tag_system starts the per-Way cooldown and keeps the
+	# exposed tag in place (tag_system.gd "missed_cooldown" path).
 	var primed_exposed: Dictionary = (tags.prime(tags.new_state(), "exposed", 0, false, "vaultshot") as Dictionary).get("state")
-	var cooled: Dictionary = (tags.detonate(primed_exposed, "exposed", "lanternwright", "vaultshot", "companion", 1000, false, 0) as Dictionary)
+	var cooled: Dictionary = (tags.detonate(primed_exposed, "soaked", "lanternwright", "vaultshot", "companion", 1000, false, 0) as Dictionary)
 	_expect(cooled.get("result") == "missed_cooldown" or cooled.get("result") == "detonated", "seeding detonator cooldown via the tag system must resolve (got %s)" % cooled.get("result"))
 	var cooled_state: Dictionary = (cooled.get("state") as Dictionary)
 	var blocked_ctx: Dictionary = _resolve_context({"actor": _actor({"intellect": 2}), "tag_state": cooled_state, "now_ms": 3000, "d20": 12, "rng": _rng(24), "relation": "cross_way"})
