@@ -10,6 +10,9 @@ const MOUSE_SENSITIVITY := 0.0025
 const PITCH_LIMIT := 1.309
 const GAMEPAD_DEADZONE := 0.2
 const FLOOR_SNAP_LENGTH := 0.15
+## View toggle follows the input action, not a hardcoded key (GB-14):
+## rebinding camera_toggle_view (input_remapper.gd) moves the toggle.
+const TOGGLE_VIEW_ACTION := "camera_toggle_view"
 
 @export var max_speed := Movement.DEFAULT_MAX_SPEED
 @export var acceleration := Movement.DEFAULT_ACCELERATION
@@ -42,7 +45,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key := event as InputEventKey
-		if key.physical_keycode == KEY_F1 or key.keycode == KEY_F1:
+		if event.is_action_pressed(TOGGLE_VIEW_ACTION, true):
 			_toggle_view()
 		elif key.physical_keycode == KEY_ESCAPE or key.keycode == KEY_ESCAPE:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
