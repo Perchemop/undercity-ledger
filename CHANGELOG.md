@@ -45,6 +45,14 @@ is 0, minor bumps may break save format and balance.
   (scripts/domain/way_tree.gd); headless unit tests
   (tests/run_way_tests.gd) run as the required CI check "Way kit unit
   tests (GB-15..GB-18)".
+- Greybox App A step 5: playable combat proof — enemy dummy with health
+  (100 HP) and armour rating (12), attack outcome feedback bands
+  (miss/graze/hit/critical), combat log with dice maths breakdown,
+  health/death/reset state, hostile input rejection
+  (scripts/domain/enemy_dummy.gd + scripts/domain/combat_log.gd +
+  scripts/presentation/combat_feedback.gd); headless unit tests
+  (tests/run_combat_tests.gd) run as the required CI check "Combat
+  checks unit tests (GB-19..GB-24)".
 
 ### Changed
 
