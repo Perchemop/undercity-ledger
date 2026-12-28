@@ -19,10 +19,10 @@ Guide sources (line numbers are the current game-guide.md):
 - §III.31 pillar 1 (line 661): build checks first, execution second —
   the check decides hit quality, damage, defence and counter power.
 - Appendix B terminology (line 183): original terms only — armour
-  rating, obscurement, critical guard, blindside, dodge rating. Watched
-  and banned: armour class, saving throw, feat, enhancement, capstone,
-  favour, hireling, evasion, fortification, concealment, spell DC, UMD,
-  action boost, ransack, named loot.
+  rating, obscurement, critical guard, blindside, dodge rating. The
+  watched/banned legacy vocabulary is enumerated in the guide's
+  Appendix B and must never appear in code or docs; the terminology
+  scan enforces it (this spec deliberately does not restate it).
 
 ## Scope
 
@@ -218,8 +218,8 @@ Three modules plus the test harness and the CI job that runs them.
   job is a required check from this PR onward.
 - **AC5:** all code and docs use the guide's original terminology
   (armour rating, obscurement, critical guard, blindside, dodge
-  rating); the terminology scan stays green; watched terms (armour
-  class, saving throw, evasion, concealment, …) appear nowhere.
+  rating); the terminology scan stays green; no watched/banned legacy
+  term from the guide's Appendix B appears anywhere.
 - **AC6:** no assets are added; the repo stays asset-free.
 
 ## Definition of done
