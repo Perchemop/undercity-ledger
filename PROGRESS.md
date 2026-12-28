@@ -21,7 +21,8 @@ per guide §6.3. Newest first.
   second F9 press did not toggle back — the raw check only matched F1;
   (d) shipped default read NumLock), the other seven checks green.
   Green run 52254358198 (head dfa4ade): all eight checks pass.
-- **Result**: pass.
+- **Result**: pass (merged to main as squash b3f471e, PR #15;
+  GB-14 row flipped to DONE in this docs commit).
 - **Rendered evidence**: n/a — headless input-path regression test; no
   visual change (camera toggle parity preserved; owner keyboard check at
   next playtest).
