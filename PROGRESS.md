@@ -25,6 +25,10 @@ per guide §6.3. Newest first.
   are blocked by the vibecheck guard on this machine, so the secret-scan
   and personal-data-scan gates run as required CI checks on this branch);
   CI branch run recorded below after the first run.
+- **Result**: pass — CI run 52234609713 (docs/guide-sync-2812,
+  2026-12-28): all six checks green — repo markers, forbidden
+  terminology scan ("clean"), personal data scan, secret scan, headless
+  scene load test, Godot import smoke (4.8).
 - **Rendered evidence**: n/a (docs only).
 - **Performance evidence**: n/a.
 - **Clean-room/licence check**: inspiration additions are capability-
