@@ -36,9 +36,8 @@ per guide §6.3. Newest first.
 - **Performance evidence**: n/a.
 - **Clean-room/licence check**: original terminology only (guide
   Appendix B); forbidden-terminology scan green in CI.
-- **Next**: reviewer pass, merge, ledger PR recording the squash SHA;
-  then the camera-toggle rebind fix (raw F1 bypasses the remappable
-  action — new surgical ticket).
+- **Next**: camera-toggle rebind fix (raw F1 bypasses the remappable
+  action — surgical TDD ticket next).
 
 ## 2026-12-28 — game-guide.md 28/12 update: full review + repo sync (docs PR)
 
