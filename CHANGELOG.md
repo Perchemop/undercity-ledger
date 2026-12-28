@@ -49,6 +49,15 @@ is 0, minor bumps may break save format and balance.
   approval (conditional on gates), six-Way canon with
   Doorward/Lanternwright/Vaultshot first.
 
+### Fixed
+
+- GB-14: the camera view toggle follows the rebound
+  `camera_toggle_view` action instead of the raw F1 key, so remapping
+  the action moves the toggle and the old key stops toggling (ESC
+  release-mouse unchanged). The shipped default binding is physical F1
+  as intended (project.godot carried a NumLock off-by-two slip the
+  raw-key bypass had masked).
+
 ### Added (bootstrap)
 
 - Repository bootstrap (phase 1): directory skeleton, discovery docs
