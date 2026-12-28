@@ -154,21 +154,27 @@ func _check_way_tree() -> void:
 	# Insufficient AP is rejected and leaves the ledger unchanged.
 	var broke: Dictionary = tree.spend(ledger, off[1], 0)
 	_expect(broke.get("result") == "rejected_insufficient_ap", "0 AP must reject the spend (got %s)" % broke.get("result"))
-	# Unknown node and hostile costs are rejected.
+	# Unknown node and duplicate node are rejected.
 	var unknown: Dictionary = tree.spend(ledger, {"id": "ghost", "cost": 1}, 24)
 	_expect(unknown.get("result") == "rejected_unknown_node", "unknown node must be rejected (got %s)" % unknown.get("result"))
-	var free: Dictionary = tree.spend(ledger, {"id": "doorward.offence.0", "cost": 0}, 24)
-	_expect(free.get("result") == "rejected_bad_cost", "0-cost node must be rejected (got %s)" % free.get("result"))
-	var greedy: Dictionary = tree.spend(ledger, {"id": "doorward.offence.0", "cost": 4}, 24)
-	_expect(greedy.get("result") == "rejected_bad_cost", "4-cost node must be rejected (got %s)" % greedy.get("result"))
 	# Review round 1: the tree, not the caller, is the price authority —
-	# a declared cost below the canonical price is rejected.
-	var ap_before: int = ledger.get("ap_spent", -1)
+	# declared costs are ignored; the canonical cost is used. A node already
+	# spent is rejected as duplicate regardless of the declared cost.
+	var free: Dictionary = tree.spend(ledger, {"id": "doorward.offence.0", "cost": 0}, 24)
+	_expect(free.get("result") == "rejected_duplicate", "already-spent node with forged cost must be rejected as duplicate (got %s)" % free.get("result"))
+	var greedy: Dictionary = tree.spend(ledger, {"id": "doorward.offence.0", "cost": 4}, 24)
+	_expect(greedy.get("result") == "rejected_duplicate", "already-spent node with inflated cost must be rejected as duplicate (got %s)" % greedy.get("result"))
+	# Review round 1: forged costs are ignored; canonical cost is used.
+	# Spending off[2] with a forged cost of 1 succeeds at the canonical price.
 	var off2: Dictionary = off[2] if off.size() > 2 and off[2] is Dictionary else {}
+	var ap_before: int = ledger.get("ap_spent", -1)
 	var forged: Dictionary = tree.spend(ledger, {"id": off2.get("id", ""), "cost": 1}, 24)
-	_expect(forged.get("result") == "rejected_bad_cost", "a forged below-price cost must be rejected (got %s)" % forged.get("result"))
+	_expect(forged.get("result") == "spent", "forged cost must be ignored; spend at canonical price (got %s)" % forged.get("result"))
 	var forged_ledger: Dictionary = forged.get("ledger") if forged.get("ledger") is Dictionary else {}
-	_expect(forged_ledger.get("ap_spent", -1) == ap_before, "a rejected forged spend must leave the ledger untouched")
+	var canonical_cost := 0
+	if off2.get("id") != null:
+		canonical_cost = tree.node_cost(off2)
+	_expect(forged_ledger.get("ap_spent", -1) == ap_before + canonical_cost, "forged spend must use canonical cost (%d), not declared cost (1)" % canonical_cost)
 	# Full branch: 6 AP in offence flags branch mastery (guide line 715).
 	var off1: Dictionary = off[1] if off.size() > 1 and off[1] is Dictionary else {}
 	var step1: Dictionary = tree.spend(ledger, off1, 24)
