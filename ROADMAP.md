@@ -10,9 +10,9 @@ Stub until after v0.1.0 (guide §0).
 
 | Metric | Value | Evidence |
 |--------|-------|----------|
-| Phase | 2: Greybox — steps 2-3 done, step 4 (way kits) green pending merge | PRs #10/#16 (steps 2-3), this PR (step 4) |
-| Feature breadth | qualitative: 4 greybox capabilities verified (movement, camera, input remap, test room) plus domain combat maths and Way kits tested headless; inventory % pending `docs/capability-inventory.md` (guide §11) | `tests/run_way_tests.gd` green, CI run 52265769917 |
-| Ready-for-work | step 4 speced + ticketed (GB-15..GB-18); steps 5-11 next | `docs/specs/greybox-step-4-way-kits.md`, `docs/tickets/GB-15-way-kits.md` |
+| Phase | 2: Greybox — steps 2-4 done, step 5 (combat checks) next | PRs #10/#16/#17 (steps 2-4) |
+| Feature breadth | qualitative: 5 greybox capabilities verified (movement, camera, input remap, test room, way kits) plus domain combat maths tested headless; inventory % pending `docs/capability-inventory.md` (guide §11) | `tests/run_way_tests.gd` green, CI run 52283309727 |
+| Ready-for-work | step 4 merged (GB-15..GB-18 DONE); step 5 next | GB-15..GB-18 squash a21bee2 |
 
 ## Milestones (staged)
 
