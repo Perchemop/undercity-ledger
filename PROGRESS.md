@@ -24,6 +24,14 @@ per guide §6.3. Newest first.
   secret scan, personal-data scan, Godot import smoke (4.8), domain
   unit tests, forbidden-terminology scan, headless scene-load test.
 - **Result**: pass.
+- **Review**: reviewer round 1 (2026-12-28, on head 67f104a) returned
+  REQUEST CHANGES: the sixth tag kind (Soaked) was missing, natural 20
+  was not an automatic hit, non-finite context values could propagate,
+  and the traceability rows claimed DONE pre-merge. All four resolved
+  in the follow-up commit — six-kind prime + nat-20-vs-armour-25 +
+  INF/NaN + blocked-outcome harness cases added, rows back to REVIEW
+  pending the squash ID, contract errata recorded in DECISIONS.md and
+  the spec's new Errata section.
 - **Rendered evidence**: n/a (pure domain scripts, no UI surface).
 - **Performance evidence**: n/a.
 - **Clean-room/licence check**: original terminology only (guide

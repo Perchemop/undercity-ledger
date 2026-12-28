@@ -88,6 +88,11 @@ func _check_combat_dice() -> void:
 	var nat20: Dictionary = dice.resolve_attack(_attack_params(), 20)
 	_expect(nat20.get("outcome") == "hit", "natural 20 must be a hit (got %s)" % nat20.get("outcome"))
 	_expect(nat20.get("critical_threat") == true, "natural 20 must carry a critical threat")
+	# Natural 20 is an automatic hit even against impossible armour
+	# (guide line 723; AC1) — it must never degrade to graze or miss.
+	var nat20_hard: Dictionary = dice.resolve_attack(_attack_params({"armour_rating": 25}), 20)
+	_expect(nat20_hard.get("outcome") == "hit", "natural 20 vs armour 25 must still be an automatic hit (got %s)" % nat20_hard.get("outcome"))
+	_expect(nat20_hard.get("critical_threat") == true, "natural 20 vs armour 25 must carry a critical threat")
 	# Confirmation roll against armour: success, failure, natural-1 failure.
 	var confirm_ok: Dictionary = dice.confirm_critical(_attack_params({"armour_rating": 10}), 15)
 	_expect(confirm_ok.get("confirmed") == true, "confirmation total 15 vs armour 10 must confirm")
@@ -157,6 +162,7 @@ func _check_damage_pipeline() -> void:
 	var guarded: Dictionary = pipeline.resolve(0, _pipeline_context({"critical_guard": true, "is_critical": true, "critical_bonus": 5, "blindside_bonus": 5, "critical_guard_roll": 20, "critical_guard_threshold": 20}), _rng(6))
 	_expect(guarded.get("blocked") == true, "a saved critical guard must fully block bonus damage (got %s)" % guarded.get("blocked"))
 	_expect(guarded.get("feedback_reason") == "critical_guard_thud", "guard block must thud (got %s)" % guarded.get("feedback_reason"))
+	_expect(guarded.get("outcome") == "hit", "a guard block is resolved, not missed: outcome stays hit (got %s)" % guarded.get("outcome"))
 	var guard_fail: Dictionary = pipeline.resolve(5, _pipeline_context({"critical_guard": true, "is_critical": true, "critical_bonus": 5, "critical_guard_roll": 5, "critical_guard_threshold": 20}), _rng(7))
 	_expect(guard_fail.get("health_damage") == 10, "a failed guard roll keeps critical bonus: 5+5=10 (got %s)" % guard_fail.get("health_damage"))
 	# Blindside blocked by construct/ooze/guard/boss-immunity flags (line 735).
@@ -177,6 +183,17 @@ func _check_damage_pipeline() -> void:
 	_expect(negative.get("health_damage") == 0, "negative raw damage must clamp to 0 (got %s)" % negative.get("health_damage"))
 	var hostile_ctx: Dictionary = pipeline.resolve(10, {"armour_rating": "not-a-number", "ward_hp": null}, _rng(14))
 	_expect(hostile_ctx.get("health_damage") == 10, "hostile context keys must fall back to defaults (got %s)" % hostile_ctx.get("health_damage"))
+	# Non-finite context values fall back to defaults, never propagate
+	# (spec in-scope item 3; guide §2.6 never-crash).
+	var nan_reduction: Dictionary = pipeline.resolve(10, {"type_reduction": NAN}, _rng(15))
+	_expect(nan_reduction.get("health_damage") == 10, "NaN type reduction must fall back to 0 (no NaN damage; got %s)" % nan_reduction.get("health_damage"))
+	var inf_reduction: Dictionary = pipeline.resolve(10, {"type_reduction": INF}, _rng(16))
+	_expect(inf_reduction.get("health_damage") == 10, "infinite type reduction must fall back to 0 (got %s)" % inf_reduction.get("health_damage"))
+	var inf_obscure: Dictionary = pipeline.resolve(10, {"obscurement_miss_chance": INF}, _rng(17))
+	_expect(inf_obscure.get("health_damage") == 10, "infinite obscurement must fall back to no miss (got %s)" % inf_obscure.get("health_damage"))
+	var nan_armour: Dictionary = pipeline.resolve(10, {"armour_rating": NAN}, _rng(18))
+	_expect(nan_armour.get("health_damage") == 10, "NaN armour rating must fall back to 0 (got %s)" % nan_armour.get("health_damage"))
+	_expect((nan_armour.get("layers_applied") as Array).is_empty(), "NaN armour must not record a layer")
 
 func _check_tag_system() -> void:
 	var script: GDScript = load(TAG_SYSTEM)
@@ -208,6 +225,11 @@ func _check_tag_system() -> void:
 	_expect(((ticked as Dictionary).get("tags") as Array).is_empty(), "tag must expire exactly at expires_at")
 	var kept: Dictionary = tags.tick(std_state, 7999)
 	_expect(((kept as Dictionary).get("tags") as Array).size() == 1, "tag must survive one ms before expiry")
+	# All six tag kinds prime (AC3; guide line 758).
+	var kinds := ["soaked", "lit", "cracked", "exposed", "resonant", "snared"]
+	for kind in kinds:
+		var primed_kind: Dictionary = tags.prime(tags.new_state(), kind, 0, false, "doorward")
+		_expect(primed_kind.get("result") == "prime_new", "tag kind '%s' must prime (got %s)" % [kind, primed_kind.get("result")])
 	# Same-Way chain is not a detonation (guide line 763).
 	var primed: Dictionary = tags.prime(tags.new_state(), "lit", 0, false, "doorward").get("state")
 	var same_way: Dictionary = tags.detonate(primed, "lit", "doorward", "doorward", "self", 1000, false, 0)

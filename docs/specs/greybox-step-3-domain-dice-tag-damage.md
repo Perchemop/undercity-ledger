@@ -239,3 +239,27 @@ Three modules plus the test harness and the CI job that runs them.
   subtraction model, CI job rename).
 - Squash-merged to `main` as the Dev identity; post-merge CI green on
   `main`.
+
+## Errata — implementation contract notes (review round 1, 2026-12-28)
+
+The implementation resolves the following internal inconsistencies in
+this spec as recorded in DECISIONS.md (2026-12-28, review round 1):
+
+- AttackOutcome: the implementation ships hit/graze/miss; a fully
+  blocked hit keeps outcome "hit" with blocked true and the
+  critical-guard-thud feedback (a blocked hit is resolved, not
+  missed). OUTCOME_BLOCKED is deferred to the step 7-8 combat-check
+  slice if a distinct outcome value proves needed.
+- type_reduction and energy_resistance are scalars pre-resolved by the
+  caller from the damage type; the pipeline does not consume type keys
+  itself.
+- detonate() takes base_damage (the payoff input) instead of an rng
+  parameter — tag rules stay rng-free; the spec's listed signature was
+  self-inconsistent on this point.
+- Tag state shape: {tags, cooldowns, boss_log} with a per-entry "way"
+  field and a way parameter on prime(), replacing the listed
+  {tags, last_detonate_at}; cooldowns maps Way to last detonation ms.
+- no_active_tags also starts the Way cooldown; an unknown source pays
+  1.0x; the detonate result does not echo the consumed tag (the caller
+  knows its argument); a graze input's feedback_reason comes from the
+  dice stage, which the caller prefers.

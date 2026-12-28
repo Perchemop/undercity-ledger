@@ -29,7 +29,9 @@ func resolve_attack(params: Dictionary, d20_value: int) -> Dictionary:
 		# Natural 1: automatic miss with audible feedback, never silent.
 		outcome = CombatTypes.OUTCOME_MISS
 		feedback = CombatTypes.REASON_ARMOUR_CLANG
-	elif margin >= 0:
+	elif d20 == 20 or margin >= 0:
+		# Natural 20 is an automatic hit regardless of armour rating
+		# (guide §III.34.1 line 723; AC1), in addition to the margin hit.
 		outcome = CombatTypes.OUTCOME_HIT
 		feedback = CombatTypes.REASON_CLEAN_HIT
 	elif margin >= CombatTypes.GRAZE_BAND_FLOOR:

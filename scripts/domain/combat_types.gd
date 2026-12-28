@@ -52,8 +52,9 @@ const BOSS_CONVERSIONS := {
 	"exposed": "weak_point",
 }
 
-# --- The primable tags; anything else is rejected_unknown ---
-const KNOWN_TAGS := ["lit", "snared", "cracked", "exposed", "resonant"]
+# --- The primable tags; anything else is rejected_unknown. Six kinds
+#     in the guide's listed order (guide §III.34.4 line 758; AC3). ---
+const KNOWN_TAGS := ["soaked", "lit", "cracked", "exposed", "resonant", "snared"]
 
 # --- Damage-layer names recorded by damage_pipeline.layers_applied, in
 #     application order ---
@@ -63,20 +64,22 @@ const LAYER_ENERGY_RESISTANCE := "energy_resistance"
 const LAYER_WARD := "ward"
 
 
-## Returns dict[key] when it is a real number (int or float), otherwise
-## default. Hostile values (String, null, bool, missing) never propagate.
+## Returns dict[key] when it is a real, finite number (int or finite
+## float), otherwise default. Hostile values (String, null, bool,
+## missing, INF, NaN) never propagate (guide §2.6 never-crash: non-finite
+## values clamp to the default rather than poisoning the pipeline).
 static func safe_int(dict: Dictionary, key: String, default: int) -> int:
 	var value: Variant = dict.get(key, default)
 	if value is int:
 		return value
-	if value is float:
+	if value is float and is_finite(value):
 		return int(value)
 	return default
 
 
 static func safe_float(dict: Dictionary, key: String, default: float) -> float:
 	var value: Variant = dict.get(key, default)
-	if value is float:
+	if value is float and is_finite(value):
 		return value
 	if value is int:
 		return float(value)
