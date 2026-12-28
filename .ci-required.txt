@@ -5,10 +5,12 @@
 # The scene-load job is required since App A step 2 (greybox movement/
 # camera/input slice). The domain-tests job is required since App A
 # step 3 (added the day it first runs for real, DECISIONS.md
-# 2026-12-27).
+# 2026-12-27). The camera-remap job is required since the GB-14
+# regression fix (added the day it first runs for real).
 Forbidden terminology scan
 Secret scan
 Personal data scan
 Repo markers (docs and templates present)
 Headless scene load test
 Domain unit tests (dice, tags, damage)
+Camera remap regression test (GB-14)
