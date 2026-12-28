@@ -27,6 +27,16 @@ is 0, minor bumps may break save format and balance.
   required CI check "Headless scene load test".
 - F2 scene switch between the debug overlay and the test room; overlay
   info label widened; gamepad left-stick stub with a 0.2 deadzone.
+- Greybox App A step 3: pure domain combat rules — attack resolution
+  with hit/graze/miss margin bands and critical threat confirmation
+  (scripts/domain/combat_dice.gd), damage pipeline with obscurement
+  miss chance, saved critical guard, and armour -> type reduction ->
+  energy resistance -> ward layer order
+  (scripts/domain/damage_pipeline.gd), and tag priming with expiry,
+  cross-Way detonation, per-Way cooldown and boss diminishing payoff
+  (scripts/domain/tag_system.gd); headless unit tests
+  (tests/run_domain_tests.gd) run as the required CI check "Domain
+  unit tests (dice, tags, damage)".
 
 ### Changed
 

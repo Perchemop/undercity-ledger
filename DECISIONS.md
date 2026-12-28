@@ -5,6 +5,32 @@ project-owner approval; agents propose via `docs/process-feedback.md` or a
 PR discussion. Labels `[Decision]` / `[Open]` / `[Assumption]` per the
 guide.
 
+## 2026-12-28: step-3 domain rules — per-Way detonation cooldown, CombatTypes shared constants, deterministic time
+
+- **Decision**: (1) The 6 s detonation cooldown is tracked per source
+  Way (`state.cooldowns[source_way]`), not as one global cooldown.
+  (2) Shared constants and hostile-input helpers live in
+  scripts/domain/combat_types.gd as `class_name CombatTypes` (a global
+  class registered during CI import); the three rule modules carry no
+  `class_name` and are loaded by path from tests, so the harness
+  compiles while the implementation is absent (TDD red). (3) All time
+  is explicit milliseconds injected by the caller — the domain never
+  reads the clock. (4) `detonate()` takes `target_way` and matches the
+  tag by (tag, way); a same-Way chain returns `not_a_detonation` with
+  no consumption and no cooldown.
+- **Rationale**: (1) A single global timer would make the boss 100/80/60
+  chain unreachable — a second boss detonation inside 6 s would be
+  rejected before the window logic runs; per-Way cooldowns satisfy the
+  guide's cooldown rule and the diminishing-payoff chain together.
+  (2) Path-loading kept the red phase honest: run 52243146889 failed
+  with exactly three "script missing" errors. (3) Determinism: the
+  harness and future replay tests must be reproducible; the damage
+  pipeline receives an injected RandomNumberGenerator only for
+  obscurement. (4) Matches the harness contract exactly; `target_way`
+  removes the dead-parameter ambiguity.
+- **Scope**: scripts/domain/*.gd, tests/run_domain_tests.gd,
+  docs/tickets/GB-10-domain-dice-tag-damage.md.
+
 ## 2026-12-28: game-guide.md 28/12 update reviewed; repo records synced
 
 - **Decision**: The project owner updated `~/game-guide.md` on
