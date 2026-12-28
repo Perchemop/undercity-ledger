@@ -10,9 +10,9 @@ Stub until after v0.1.0 (guide §0).
 
 | Metric | Value | Evidence |
 |--------|-------|----------|
-| Phase | 2: Greybox — step 2 done, step 3 (domain module) in progress | PR #10 (step 2), this commit (step 3 spec) |
-| Feature breadth | qualitative: 4 greybox capabilities verified (movement, camera, input remap, test room); inventory % pending `docs/capability-inventory.md` (guide §11) | `tests/scene_load_test.gd` green, CI run 52104947897 |
-| Ready-for-work | step 3 speced + ticketed (GB-10..GB-13) | `docs/specs/greybox-step-3-domain-dice-tag-damage.md`, `docs/tickets/GB-10-domain-dice-tag-damage.md` |
+| Phase | 2: Greybox — steps 2-3 done, step 4 (way kits) green pending merge | PRs #10/#16 (steps 2-3), this PR (step 4) |
+| Feature breadth | qualitative: 4 greybox capabilities verified (movement, camera, input remap, test room) plus domain combat maths and Way kits tested headless; inventory % pending `docs/capability-inventory.md` (guide §11) | `tests/run_way_tests.gd` green, CI run 52265769917 |
+| Ready-for-work | step 4 speced + ticketed (GB-15..GB-18); steps 5-11 next | `docs/specs/greybox-step-4-way-kits.md`, `docs/tickets/GB-15-way-kits.md` |
 
 ## Milestones (staged)
 
@@ -37,9 +37,11 @@ Stub until after v0.1.0 (guide §0).
 - [x] App A step 2: movement, third-person camera, first-person offset
       test, input remapping stub (PR #10, squash c9a020c, CI run
       52104947897; ledger PR #11)
-- [ ] App A step 3: pure domain dice/tag/damage module with unit tests
+- [x] App A step 3: pure domain dice/tag/damage module with unit tests
+      (PR #16, squash 76294ee, CI run 52246680837)
 - [ ] App A step 4: Doorward, Lanternwright, Vaultshot kits level 1-6
-      (owner Q9: these three first)
+      (owner Q9: these three first; green run 52265769917 pending
+      merge)
 - [ ] App A steps 5-11: combat checks, Tomb of First Charter rooms,
       companion, hub corner, Ledger Keeper boss, performance/accessibility
       pass and greybox pass/fail report

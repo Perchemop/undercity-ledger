@@ -3,6 +3,40 @@
 Work log. Each entry records what ran (CI run ID or verification note),
 per guide §6.3. Newest first.
 
+## 2026-12-28 — Greybox App A step 4: Way kits and skill-tree ledger (greybox/step-4-way-kits PR)
+
+- **Change**: The three prototype Way kits (Doorward, Lanternwright,
+  Vaultshot; six abilities each, transcribed from the step-4 spec
+  table) resolve through the unchanged step-3 combat maths — attack
+  rolls, damage pipeline layers, tag priming, cross-Way detonation
+  with per-Way cooldowns, payoff multipliers and boss scaling — and
+  the prototype skill-tree ledger records AP spends with branch
+  mastery at 6 AP, prestige tier I at 8 AP and free respec.
+  scripts/domain/way_kits.gd + scripts/domain/way_tree.gd. TDD per
+  guide §5.6.4.
+- **Requirement IDs**: GB-15..GB-18 (see REQUIREMENTS_TRACEABILITY.md;
+  ticket docs/tickets/GB-15-way-kits.md).
+- **Tests run**: TDD red run 52262889793 (head 7ce9d70): only "Way kit
+  unit tests (GB-15..GB-18)" failed, with exactly the three expected
+  script-missing errors; the other eight checks green. Green attempt
+  52265323538 surfaced two harness authoring slips (detonator-cooldown
+  seeding consumed the tag it had to retain; tag entries carry the key
+  "tag", not "kind") — both fixed in the harness with the tested
+  behaviour unchanged. Green run 52265769917 (head aa5947e): SUCCESS,
+  all nine checks pass; "Way kit unit tests (GB-15..GB-18)" newly
+  required in .ci-required.txt.
+- **Result**: pass (pending merge; REVIEW rows flip to DONE with the
+  squash ID in the follow-up docs commit).
+- **Rendered evidence**: n/a — pure domain layer, headless unit tests
+  only; kit numbers surface in-game at the step-5 combat loop.
+- **Performance evidence**: n/a — per-call domain resolution, no
+  frame-loop work added (guide §3 budgets untouched).
+- **Clean-room/licence check**: original terminology and numbers; no
+  assets or dependencies; terminology/secret/personal-data scans green
+  in the green run.
+- **Next**: reviewer round, then merge; owner playtest on the Windows
+  export artefact still pending since step 2.
+
 ## 2026-12-28 — GB-14 fix: camera toggle follows the rebound camera_toggle_view action (camera-fix/rebind-toggle PR)
 
 - **Change**: The player controller's view toggle read the raw F1
