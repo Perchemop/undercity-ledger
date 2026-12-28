@@ -3,6 +3,37 @@
 Work log. Each entry records what ran (CI run ID or verification note),
 per guide §6.3. Newest first.
 
+## 2026-12-28 — GB-14 fix: camera toggle follows the rebound camera_toggle_view action (camera-fix/rebind-toggle PR)
+
+- **Change**: The player controller's view toggle read the raw F1
+  keycode, so rebinding the camera_toggle_view action (input_remapper.gd)
+  had no effect on the toggle (advisor flag 2026-12-28). The toggle now
+  follows the action (event.is_action_pressed(TOGGLE_VIEW_ACTION));
+  ESC still releases the mouse unchanged. The shipped default binding in
+  project.godot also gained its intended physical F1 (was NumLock
+  4194330 — an off-by-two slip the raw-F1 bypass masked); F1 stays the
+  out-of-box toggle (GB-7 unchanged).
+- **Requirement IDs**: GB-14 (guards the GB-7/GB-8 contracts; see
+  REQUIREMENTS_TRACEABILITY.md).
+- **Tests run**: TDD red run 52253511580 (head 1190565): "Camera remap
+  regression test (GB-14)" failed with exactly the three expected
+  assertion failures (a F1 still toggled after the rebind; (c) the
+  second F9 press did not toggle back — the raw check only matched F1;
+  (d) shipped default read NumLock), the other seven checks green.
+  Green run 52254358198 (head dfa4ade): all eight checks pass.
+- **Result**: pass.
+- **Rendered evidence**: n/a — headless input-path regression test; no
+  visual change (camera toggle parity preserved; owner keyboard check at
+  next playtest).
+- **Performance evidence**: n/a — one action check replaces a keycode
+  comparison in the same input handler (guide §3 budgets untouched).
+- **Clean-room/licence check**: no new assets or dependencies; original
+  terminology; no secrets/personal data.
+- **Next**: owner playtest on the Windows export artefact (pending since
+  step 2) adds a rebind sanity pass: F1 toggles out of the box; after
+  rebinding camera_toggle_view the new key toggles and F1 does nothing;
+  ESC still releases the mouse.
+
 ## 2026-12-28 — Greybox App A step 3: pure domain dice/tag/damage module (greybox/step-3-domain PR)
 
 - **Change**: Implemented the four pure domain scripts behind the
