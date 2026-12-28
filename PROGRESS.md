@@ -25,8 +25,8 @@ per guide §6.3. Newest first.
   behaviour unchanged. Green run 52265769917 (head aa5947e): SUCCESS,
   all nine checks pass; "Way kit unit tests (GB-15..GB-18)" newly
   required in .ci-required.txt.
-- **Result**: pass (pending merge; REVIEW rows flip to DONE with the
-  squash ID in the follow-up docs commit).
+- **Result**: pass (merged to main as squash a21bee2, PR #17;
+  GB-15..GB-18 rows flipped to DONE in this docs commit).
 - **Rendered evidence**: n/a — pure domain layer, headless unit tests
   only; kit numbers surface in-game at the step-5 combat loop.
 - **Performance evidence**: n/a — per-call domain resolution, no

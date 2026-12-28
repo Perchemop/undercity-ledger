@@ -39,9 +39,9 @@ Stub until after v0.1.0 (guide §0).
       52104947897; ledger PR #11)
 - [x] App A step 3: pure domain dice/tag/damage module with unit tests
       (PR #16, squash 76294ee, CI run 52246680837)
-- [ ] App A step 4: Doorward, Lanternwright, Vaultshot kits level 1-6
-      (owner Q9: these three first; green run 52265769917 pending
-      merge)
+- [x] App A step 4: Doorward, Lanternwright, Vaultshot kits level 1-6
+      (owner Q9: these three first; PR #17, squash a21bee2, CI run
+      52283309727)
 - [ ] App A steps 5-11: combat checks, Tomb of First Charter rooms,
       companion, hub corner, Ledger Keeper boss, performance/accessibility
       pass and greybox pass/fail report
