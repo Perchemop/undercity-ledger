@@ -161,6 +161,12 @@ func _check_way_tree() -> void:
 	_expect(free.get("result") == "rejected_bad_cost", "0-cost node must be rejected (got %s)" % free.get("result"))
 	var greedy: Dictionary = tree.spend(ledger, {"id": "doorward.offence.0", "cost": 4}, 24)
 	_expect(greedy.get("result") == "rejected_bad_cost", "4-cost node must be rejected (got %s)" % greedy.get("result"))
+	# Review round 1: the tree, not the caller, is the price authority —
+	# a declared cost below the canonical price is rejected.
+	var ap_before: int = ledger.get("ap_spent", -1)
+	var forged: Dictionary = tree.spend(ledger, {"id": (off[2] as Dictionary).get("id", ""), "cost": 1}, 24)
+	_expect(forged.get("result") == "rejected_bad_cost", "a forged below-price cost must be rejected (got %s)" % forged.get("result"))
+	_expect((forged.get("ledger") as Dictionary).get("ap_spent", -1) == ap_before, "a rejected forged spend must leave the ledger untouched")
 	# Full branch: 6 AP in offence flags branch mastery (guide line 715).
 	var full_branch: Dictionary = tree.spend(tree.spend(ledger, off[1], 24).get("ledger"), off[2], 24)
 	ledger = full_branch.get("ledger")
@@ -233,6 +239,18 @@ func _check_ability_resolution() -> void:
 	var blocked_det: Dictionary = blocked.get("detonation", {})
 	_expect(blocked_det.get("result") == "rejected_cooldown", "detonator inside its 6 s cooldown must be rejected (got %s)" % blocked_det.get("result"))
 	_expect((((blocked.get("tag_state") as Dictionary).get("tags") as Array).is_empty()) == false, "rejected detonation must retain the tag")
+	# Review round 1: a missed instant attack is a clean miss — no control
+	# effect, no primed tag, nothing placed in the state (guide §III.31
+	# pillar 1: the check decides first, execution second).
+	var haul_miss_ctx: Dictionary = _resolve_context({"actor": _actor(), "tag_state": tags.new_state(), "now_ms": 1000, "d20": 1, "rng": _rng(25)})
+	var haul_miss: Dictionary = kits.resolve("doorward", 2, haul_miss_ctx)
+	_expect((haul_miss.get("attack", {}) as Dictionary).get("outcome") == "miss", "Chain Haul at d20 1 with no modifiers must miss (got %s)" % (haul_miss.get("attack", {}) as Dictionary).get("outcome"))
+	_expect((haul_miss.get("control", {}) as Dictionary).is_empty(), "a missed instant attack must report no control effect")
+	_expect((haul_miss.get("prime", {}) as Dictionary).is_empty(), "a missed instant attack must place no tag")
+	_expect(((haul_miss.get("tag_state", {}) as Dictionary).get("tags", []) as Array).is_empty(), "a missed instant attack must leave no tag in the state")
+	# Review round 1: the passive path returns a well-formed tag state.
+	var passive_res: Dictionary = kits.resolve("doorward", 4, {"actor": _actor(), "now_ms": 0})
+	_expect((passive_res.get("tag_state", {}) as Dictionary).has("tags"), "the passive path must return a well-formed tag state")
 	# Unknown Way/level resolve as errors, never crash.
 	var bad_way: Dictionary = kits.resolve("mason", 1, _resolve_context())
 	_expect(bad_way.get("error", "") != "", "unknown Way must resolve as an error")
