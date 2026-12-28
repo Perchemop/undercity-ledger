@@ -5,6 +5,39 @@ project-owner approval; agents propose via `docs/process-feedback.md` or a
 PR discussion. Labels `[Decision]` / `[Open]` / `[Assumption]` per the
 guide.
 
+## 2026-12-28: commit identity supersedes bootstrap entry — "Undercity Ledger Dev" <dev@example.com>
+
+- **Decision**: repository-local git identity becomes
+  `user.name "Undercity Ledger Dev"`, `user.email dev@example.com`,
+  superseding the 2026-12-27 bootstrap entry ("Commit identity is the
+  Dev account (Perchemop)"). The pushing GitHub account is unchanged
+  (Perchemop), so the branch-protection authorship gate (Dev account +
+  Dependabot only) is unaffected. Owner-directed during the step-4
+  slice after `ci.sh` refused the old identity (guide II.26.7 requires
+  `<App Name> Dev`, the app name — not the account name).
+- **Rationale**: ci.sh's identity gate enforces guide II.26.7 literally
+  (`user.name` must end in `Dev`); the bootstrap deviation predates that
+  enforcement being exercised in this repo. Guide wins on conflicts;
+  the deviation is recorded here rather than waived silently. The two
+  unpushed step-4 branch commits were rewritten to the new identity
+  (no pushed history was modified).
+- **Scope**: git metadata only; no runtime code, no pushed-history
+  rewrite (earlier commits keep their original authorship).
+
+## 2026-12-28: repo commands require explicit cd preflight (owner-directed)
+
+- **Decision**: every repository command in agent sessions starts with
+  the preflight `cd ~/undercity-ledger && pwd && git rev-parse
+  --show-toplevel && git remote -v && ci.sh status` before any `ci.sh`
+  run; the OpenCode shell tool's `workdir` parameter is not trusted.
+  Recorded in docs/process-feedback.md (2026-12-28 entry) and as a trail
+  learning.
+- **Rationale**: ~40 identical failed `ci.sh` calls ran from the home
+  directory ("not inside a git repository") because the runtime dropped
+  the workdir option; the owner stopped the retry loop and mandated the
+  explicit-cd rule.
+- **Scope**: session process only; no repo code affected.
+
 ## 2026-12-28: step-3 domain rules — per-Way detonation cooldown, CombatTypes shared constants, deterministic time
 
 - **Decision**: (1) The 6 s detonation cooldown is tracked per source
