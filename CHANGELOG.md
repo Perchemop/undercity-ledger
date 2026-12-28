@@ -37,6 +37,14 @@ is 0, minor bumps may break save format and balance.
   (scripts/domain/tag_system.gd); headless unit tests
   (tests/run_domain_tests.gd) run as the required CI check "Domain
   unit tests (dice, tags, damage)".
+- Greybox App A step 4: the three prototype Way kits — Doorward,
+  Lanternwright and Vaultshot, six abilities each
+  (scripts/domain/way_kits.gd) — resolving through the step-3 combat
+  maths, and the prototype skill-tree ledger with immutable AP spends,
+  branch mastery at 6 AP, prestige tier I at 8 AP and free respec
+  (scripts/domain/way_tree.gd); headless unit tests
+  (tests/run_way_tests.gd) run as the required CI check "Way kit unit
+  tests (GB-15..GB-18)".
 
 ### Changed
 
